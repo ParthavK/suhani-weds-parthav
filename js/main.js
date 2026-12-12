@@ -473,7 +473,6 @@ function renderEvents() {
     <article class="ev ev--${e.id}" style="--i:${i}">
       <div class="ev__card">
         <div class="ev__panel">
-          <div class="ev__mandala" data-mandala aria-hidden="true"></div>
           <span class="ev__day">${esc(e.day)}</span>
           <div class="ev__medal" data-art="images/events/${e.id}.png">
             <svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[e.id] || ''}</svg>
@@ -786,7 +785,7 @@ function setupMotion() {
   });
 
   /* all section mandalas turn with scroll */
-  $$('.side-mandala > *, .ev__mandala > *').forEach(svg => {
+  $$('.side-mandala > *').forEach(svg => {
     gsap.to(svg, { rotate: 180, ease: 'none', scrollTrigger: { trigger: svg.closest('section, .ev'), start: 'top bottom', end: 'bottom top', scrub: .6 } });
   });
 
@@ -987,7 +986,6 @@ document.addEventListener('DOMContentLoaded', () => {
   paintOrnaments();
   renderEvents();
   renderMoments();
-  $$('.ev__mandala').forEach(el => { if (!el.innerHTML) paintMandala(el); });
   countdown();
   // pause CSS loops in whatever is off-screen
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting)), { rootMargin: '100px 0px' });

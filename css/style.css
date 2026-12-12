@@ -711,7 +711,6 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(circle at 10px 12px, var(--scallop, var(--card)) 9.5px, transparent 10px) repeat-x;
   background-size: 20px 12px;
 }
-.ev__mandala { position: absolute; width: 360px; aspect-ratio: 1; right: -130px; top: -120px; color: var(--on); opacity: .2; z-index: -1; }
 .ev__medal {
   position: relative;
   width: 132px; height: 132px;
@@ -1000,7 +999,6 @@ button { font: inherit; color: inherit; }
 .has-gsap .hero__couple,
 .has-gsap .hero__mandala > *,
 .has-gsap .side-mandala > *,
-.has-gsap .ev__mandala > *,
 .has-gsap .gate__mandala > *,
 .has-gsap .hero__frame,
 .has-gsap .shot__frame,
