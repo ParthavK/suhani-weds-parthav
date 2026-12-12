@@ -525,8 +525,15 @@ function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/([,;])/g, 
 const IS_APPLE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
 function addToCalendar(events, name) {
   if (IS_APPLE) { location.href = `calendar/${name}.ics`; return; }
+  const ics = new URL(`calendar/${name}.ics`, location.href);
+  if (events.length > 1 && /Android/i.test(navigator.userAgent)) {
+    // ask Android to open the hosted .ics in a calendar app (all events at once);
+    // if no app takes it, Chrome follows the fallback, which downloads the file as before
+    location.href = `intent://${ics.host}${ics.pathname}#Intent;scheme=https;action=android.intent.action.VIEW;type=text/calendar;S.browser_fallback_url=${encodeURIComponent(ics.href)};end`;
+    return;
+  }
   const url = events.length === 1 ? gcalUrl(events[0])
-    : `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(new URL(`calendar/${name}.ics`, location.href).href.replace(/^https?:/, 'webcal:'))}`;
+    : `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(ics.href.replace(/^https?:/, 'webcal:'))}`;
   window.open(url, '_blank', 'noopener');
 }
 function gcalUrl(e) {
