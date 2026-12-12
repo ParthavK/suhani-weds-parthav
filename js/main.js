@@ -49,7 +49,7 @@ const CONFIG = {
     { n: '06', caption: 'First family gathering', note: 'Our first family celebration as a pair, and our eyes still found each other first.' },
     { n: '07', caption: 'First trip together',    note: 'No plans needed. Any road is the right one when we take it together.' },
     { n: '08', caption: 'Making more memories',   note: 'Still waters, carved marble, and a love that feels just as timeless.' },
-  ].map(g => ({ ...g, thumb: `images/gallery/${g.n}-thumb.jpg`, full: `images/gallery/${g.n}.jpg` })),
+  ].map(g => ({ ...g, thumb: `images/gallery/${g.n}-thumb.webp`, full: `images/gallery/${g.n}.webp` })),
 };
 
 /* ---------- helpers ---------- */
@@ -685,7 +685,7 @@ function petals(count) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   // wine and gold petals with a few soft rose ones; no orange or bright yellow
   const colors = ['#74172A', '#8E2439', '#B5475E', '#E8B7B0', '#D6A64A', '#F1D592', '#B8862F', '#74172A'];
-  const n = count || (W < 600 ? 50 : 90);
+  const n = count || (W < 600 ? 30 : 90);
   const P = Array.from({ length: n }, () => ({
     x: Math.random() * W, y: -20 - Math.random() * H * .7,
     r: 5 + Math.random() * 7, vy: 1.3 + Math.random() * 1.9,
@@ -904,8 +904,20 @@ function setupMotion() {
   }));
 
   addEventListener('load', () => ScrollTrigger.refresh());
-  let rt;
-  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { paintTorans(); ScrollTrigger.refresh(); }, 250); });
+  // Android fires resize every time the URL bar slides in or out. Refreshing
+  // ScrollTrigger there re-measures the pin and every shot trigger mid-scroll,
+  // which is what made the reel stutter, so only react to width changes.
+  let rt, lastW = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === lastW) return;
+    lastW = innerWidth;
+    clearTimeout(rt);
+    rt = setTimeout(() => { paintTorans(); ScrollTrigger.refresh(); }, 250);
+  });
+  addEventListener('orientationchange', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { lastW = innerWidth; paintTorans(); ScrollTrigger.refresh(); }, 300);
+  });
 }
 
 function heroIntro() {
