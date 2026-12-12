@@ -265,7 +265,7 @@ button { font: inherit; color: inherit; }
 }
 .gate__btn::after {
   content: ""; position: absolute; top: 0; bottom: 0; width: 40%;
-  left: -60%;
+  left: 0;
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent);
   animation: shimmer 2.8s ease-in-out infinite;
 }
@@ -291,7 +291,7 @@ button { font: inherit; color: inherit; }
   display: grid; place-items: center; cursor: pointer;
 }
 .eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
-.eq i { width: 2px; height: 4px; background: var(--wine); border-radius: 2px; }
+.eq i { width: 2px; height: 14px; transform: scaleY(.28); transform-origin: 50% 100%; background: var(--wine); border-radius: 2px; }
 .fab.is-playing .eq i { animation: eq 1s ease-in-out infinite; }
 .fab.is-playing .eq i:nth-child(2) { animation-delay: -.3s; }
 .fab.is-playing .eq i:nth-child(3) { animation-delay: -.6s; }
@@ -462,7 +462,7 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 0 0 4px var(--ivory), 0 0 0 5px rgba(184, 134, 47, .35);
 }
 .marquee__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-.has-gsap .marquee__track { animation: none; }
+.marquee__track { will-change: transform; }
 .marquee span {
   flex: none; white-space: nowrap;
   font-family: var(--caps); font-size: 15px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
@@ -582,7 +582,7 @@ button { font: inherit; color: inherit; }
 /* ----- save the date: stationery card on a cream band that fades in from ivory ----- */
 .std {
   position: relative; overflow: hidden;
-  padding: var(--section-y) 0;
+  padding: calc(var(--section-y) * .6) 0;  /* tighter than other sections */
   background: linear-gradient(var(--ivory), var(--cream) 140px, var(--cream) calc(100% - 140px), var(--ivory));
   color: var(--ink);
 }
@@ -947,9 +947,10 @@ button { font: inherit; color: inherit; }
 @keyframes glow { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
 @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: .95; transform: scale(1) rotate(45deg); } }
 @keyframes twinkleDot { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-@keyframes shimmer { 0% { left: -60%; } 60%, 100% { left: 130%; } }
+/* transform, not left: animating left re-runs layout every frame */
+@keyframes shimmer { 0% { transform: translateX(-150%); } 60%, 100% { transform: translateX(325%); } }
 @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
-@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+@keyframes eq { 0%, 100% { transform: scaleY(.28); } 50% { transform: scaleY(1); } }  /* transform, not height: no layout per frame */
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes nudgeX { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
 @keyframes fade { from { opacity: 0; } }
@@ -1012,3 +1013,10 @@ button { font: inherit; color: inherit; }
 .is-android .ev__day { backdrop-filter: none; -webkit-backdrop-filter: none; }
 .is-android .dock, .is-android .fab { background: rgba(251, 245, 234, .97); }
 .is-android .ev__day { background: rgba(0, 0, 0, .32); }
+
+/* sections scrolled off-screen stop their looping decorations (set from js) */
+.is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
+/* Android Chrome repaints the whole drawing for animations on SVG parts; keep them still there */
+.is-android .toran .sway, .is-android .diya .flame, .is-android .diya .glow,
+.is-android .hero__frame .bird, .is-android .std__ring .glint, .is-android .v-dots circle,
+.is-android .gate__btn::after { animation: none; }

@@ -741,7 +741,9 @@ function setupMotion() {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
 
-  if (window.Lenis) {
+  // Lenis only smooths mouse wheels (touch stays native), yet keeps a main-thread frame
+  // running forever via the gsap ticker, so skip it on touch devices
+  if (window.Lenis && !matchMedia('(pointer: coarse)').matches) {
     lenis = new window.Lenis({ lerp: .1, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -752,24 +754,15 @@ function setupMotion() {
   gsap.set('.hero__couple', { x: 0, xPercent: -55 });  // -55: optical centring, see css
 
   /* hero: scroll scrub */
-  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } })
     .to('.hero__n1', { xPercent: -28, ease: 'none' }, 0)
     .to('.hero__n2', { xPercent: 28, ease: 'none' }, 0)
     .to('.hero__names', { opacity: .1, ease: 'none' }, 0)
-    .to('.hero__couple', { yPercent: -6, scale: 1.08, transformOrigin: '50% 100%', ease: 'none' }, 0)
+    .to('.hero__couple', { yPercent: -6, ease: 'none' }, 0)  // no zoom: resizing it on scroll looked jumpy on phones
     .to('.hero__mandala svg', { rotate: 140, scale: 1.15, ease: 'none' }, 0);
 
-  /* marquee: speeds up with scroll velocity */
-  const mq = gsap.to('.marquee__track', { xPercent: -50, repeat: -1, duration: 32, ease: 'none' });
-  ScrollTrigger.create({
-    start: 0, end: 'max',
-    onUpdate: self => {
-      const boost = 1 + Math.min(6, Math.abs(self.getVelocity()) / 350);
-      // skip slow scrolls: otherwise a new tween is created on every scroll frame
-      if (boost < 1.15) return;
-      gsap.to(mq, { timeScale: boost, duration: .2, overwrite: true, onComplete: () => gsap.to(mq, { timeScale: 1, duration: 1.2 }) });
-    },
-  });
+  /* marquee runs as a CSS animation on the compositor: driving it from JS forced a
+     full main-thread frame (and re-layerising ~3k SVG nodes) every frame, forever */
 
   /* generic reveals */
   $$('[data-anim]').forEach(el => gsap.from(el, {
@@ -785,7 +778,7 @@ function setupMotion() {
 
   /* all section mandalas turn with scroll */
   $$('.side-mandala svg, .ev__mandala svg').forEach(svg => {
-    gsap.to(svg, { rotate: 180, ease: 'none', scrollTrigger: { trigger: svg.closest('section, .ev'), start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.to(svg, { rotate: 180, ease: 'none', scrollTrigger: { trigger: svg.closest('section, .ev'), start: 'top bottom', end: 'bottom top', scrub: .6 } });
   });
 
   /* blessing: words light up as you read */
@@ -828,7 +821,7 @@ function setupMotion() {
     if (i < cards.length - 1) {
       // card stays fully clear until the next card's top reaches mid-screen, then a soft dark
       // shade fades in (max 40%) and it shrinks a touch while the next card slides over it
-      const st = { trigger: cards[i + 1], start: 'top 50%', end: () => `top ${70 + (i + 1) * 14 + 10}px`, scrub: true, invalidateOnRefresh: true };
+      const st = { trigger: cards[i + 1], start: 'top 50%', end: () => `top ${70 + (i + 1) * 14 + 10}px`, scrub: .4, invalidateOnRefresh: true };
       gsap.to(card, { scale: .94, ease: 'none', scrollTrigger: st });
       gsap.to($('.ev__shade', card), { opacity: .4, ease: 'none', scrollTrigger: { ...st } });
     }
@@ -900,9 +893,10 @@ function setupMotion() {
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href');
     const target = id === '#top' ? 0 : $(id);
-    if (target === null || !lenis) return;
+    if (target === null) return;
     e.preventDefault();
-    lenis.scrollTo(target, { duration: 1.6 });
+    if (lenis) lenis.scrollTo(target, { duration: 1.6 });
+    else window.scrollTo({ top: target === 0 ? 0 : target.getBoundingClientRect().top + scrollY, behavior: 'smooth' });
   }));
 
   addEventListener('load', () => ScrollTrigger.refresh());
@@ -939,10 +933,18 @@ function heroIntro() {
 /* ==========================================================================
    COVER
    ========================================================================== */
+let motionReady = false;
+function initMotion() {
+  if (motionReady || !hasGsap()) return;
+  motionReady = true;
+  setupMotion();
+}
+
 function openGate() {
   const gate = $('#gate');
   if (gate.dataset.open) return;
   gate.dataset.open = '1';
+  initMotion();
   document.body.classList.remove('is-locked');
   window.scrollTo(0, 0);
   playMusic();
@@ -975,18 +977,21 @@ document.addEventListener('DOMContentLoaded', () => {
   renderMoments();
   $$('.ev__mandala').forEach(el => { if (!el.innerHTML) el.innerHTML = mandalaSVG(); });
   countdown();
+  // pause CSS loops in whatever is off-screen
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting)), { rootMargin: '100px 0px' });
+  $$('main > *, .footer').forEach(el => io.observe(el));
   setupMusic();
   shareSetup();
-  if (hasGsap()) setupMotion();
-
+  // building ~100 ScrollTriggers is heavy on phones; do it after the cover has animated in
+  // (or on tap, whichever comes first) so the cover entrance doesn't stutter
   if (hasGsap()) {
     // cover entrance
     const { gsap } = window;
-    gsap.timeline({ defaults: { ease: 'power3.out' } })
+    gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => setTimeout(initMotion, 60) })
       .from('.gate__mandala svg', { scale: .6, opacity: 0, rotate: -60, duration: 2.4 }, 0)
       .from('.gate__invocation', { y: 16, opacity: 0, duration: .8 }, .3)
       .from('.gate__arch', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.2, ease: 'expo.out' }, .4)
-      .from('.gate__mono', { scale: .7, opacity: 0, filter: 'blur(8px)', duration: 1.2 }, .9)
+      .from('.gate__mono', { scale: .7, opacity: 0, duration: 1.2 }, .9)
       .from(['.gate__kicker', '.gate__names', '.gate__date', '.gate__btn'], { y: 24, opacity: 0, stagger: .12, duration: .9 }, 1.1);
   }
 
