@@ -519,13 +519,15 @@ function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/([,;])/g, 
 //   native "Add to Calendar" sheet. If CONFIG.events changes, regenerate them from the
 //   browser console: buildICS(CONFIG.events) -> calendar/all.ics, and
 //   buildICS([e]) -> calendar/<e.id>.ics for each event
-// - Others: one event opens Google Calendar prefilled (the app on Android); several events
-//   can't go in one Google link, so they fall back to an .ics download
+// - Others: one event opens Google Calendar prefilled (the app on Android). A Google event
+//   link holds one event, so "save all" opens Google Calendar's add-calendar screen for the
+//   hosted calendar/all.ics instead (no download)
 const IS_APPLE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
 function addToCalendar(events, name) {
   if (IS_APPLE) { location.href = `calendar/${name}.ics`; return; }
-  if (events.length === 1) { window.open(gcalUrl(events[0]), '_blank', 'noopener'); return; }
-  downloadICS(events, `${name === 'all' ? 'parthav-suhani-wedding' : name}.ics`);
+  const url = events.length === 1 ? gcalUrl(events[0])
+    : `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(new URL(`calendar/${name}.ics`, location.href).href.replace(/^https?:/, 'webcal:'))}`;
+  window.open(url, '_blank', 'noopener');
 }
 function gcalUrl(e) {
   const s = new Date(e.start), end = new Date(s.getTime() + (e.hours || 2) * 3600e3);
@@ -550,14 +552,6 @@ function buildICS(events) {
   });
   lines.push('END:VCALENDAR');
   return lines.join('\r\n');
-}
-function downloadICS(events, filename) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([buildICS(events)], { type: 'text/calendar;charset=utf-8' }));
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
 
 /* ==========================================================================
