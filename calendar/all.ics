@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parthav & Suhani//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mandap-2027@parthav-suhani
+DTSTAMP:20261212T114212Z
+DTSTART:20270125T033000Z
+DTEND:20270125T053000Z
+SUMMARY:Mandap Ropan · Suhani & Parthav
+LOCATION:Lotus Party Lawns\, Near Vasantpur Patiya\, Jamjodhpur\, Dist. Jamnagar
+DESCRIPTION:The mandap is raised and Ganesh is invited first\, so every ritual that follows is free of obstacles.\nhttps://www.google.com/maps/search/?api=1&query=Lotus+Party+Lawns+Jamjodhpur
+END:VEVENT
+BEGIN:VEVENT
+UID:sangeet-2027@parthav-suhani
+DTSTAMP:20261212T114212Z
+DTSTART:20270125T143000Z
+DTEND:20270125T173000Z
+SUMMARY:Sangeet Sandhya · Suhani & Parthav
+LOCATION:Lotus Party Lawns\, Near Vasantpur Patiya\, Jamjodhpur\, Dist. Jamnagar
+DESCRIPTION:An evening of music\, dance and garba with both families. Comfortable footwear recommended.\nhttps://www.google.com/maps/search/?api=1&query=Lotus+Party+Lawns+Jamjodhpur
+END:VEVENT
+BEGIN:VEVENT
+UID:haldi-2027@parthav-suhani
+DTSTAMP:20261212T114212Z
+DTSTART:20270126T033000Z
+DTEND:20270126T053000Z
+SUMMARY:Haldi Rasam · Suhani & Parthav
+LOCATION:Lotus Party Lawns\, Near Vasantpur Patiya\, Jamjodhpur\, Dist. Jamnagar
+DESCRIPTION:Turmeric\, blessings and a lot of laughter on the morning of the wedding. Come dressed in soft pastel pinks.\nhttps://www.google.com/maps/search/?api=1&query=Lotus+Party+Lawns+Jamjodhpur
+END:VEVENT
+BEGIN:VEVENT
+UID:jaan-2027@parthav-suhani
+DTSTAMP:20261212T114212Z
+DTSTART:20270126T100000Z
+DTEND:20270126T120000Z
+SUMMARY:Jaan Prasthan · Suhani & Parthav
+LOCATION:Lotus Party Lawns\, Near Vasantpur Patiya\, Jamjodhpur\, Dist. Jamnagar
+DESCRIPTION:The groom's procession sets out\, with music\, dancing and the whole family.\nhttps://www.google.com/maps/search/?api=1&query=Lotus+Party+Lawns+Jamjodhpur
+END:VEVENT
+BEGIN:VEVENT
+UID:hast-2027@parthav-suhani
+DTSTAMP:20261212T114212Z
+DTSTART:20270126T140000Z
+DTEND:20270126T160000Z
+SUMMARY:Hast Melap · Suhani & Parthav
+LOCATION:Lotus Party Lawns\, Near Vasantpur Patiya\, Jamjodhpur\, Dist. Jamnagar
+DESCRIPTION:The auspicious joining of hands. Suhani and Parthav are united in marriage with Vedic rites.\nhttps://www.google.com/maps/search/?api=1&query=Lotus+Party+Lawns+Jamjodhpur
+END:VEVENT
+BEGIN:VEVENT
+UID:bhojan-2027@parthav-suhani
+DTSTAMP:20261212T114212Z
+DTSTART:20270126T140000Z
+DTEND:20270126T170000Z
+SUMMARY:Bhojan Samarambh · Suhani & Parthav
+LOCATION:Lotus Party Lawns\, Near Vasantpur Patiya\, Jamjodhpur\, Dist. Jamnagar
+DESCRIPTION:Please join us for the wedding feast.\nhttps://www.google.com/maps/search/?api=1&query=Lotus+Party+Lawns+Jamjodhpur
+END:VEVENT
+END:VCALENDAR

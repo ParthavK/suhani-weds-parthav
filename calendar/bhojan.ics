@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parthav & Suhani//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bhojan-2027@parthav-suhani
+DTSTAMP:20261212T114212Z
+DTSTART:20270126T140000Z
+DTEND:20270126T170000Z
+SUMMARY:Bhojan Samarambh · Suhani & Parthav
+LOCATION:Lotus Party Lawns\, Near Vasantpur Patiya\, Jamjodhpur\, Dist. Jamnagar
+DESCRIPTION:Please join us for the wedding feast.\nhttps://www.google.com/maps/search/?api=1&query=Lotus+Party+Lawns+Jamjodhpur
+END:VEVENT
+END:VCALENDAR

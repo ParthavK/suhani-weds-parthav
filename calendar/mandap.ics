@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parthav & Suhani//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mandap-2027@parthav-suhani
+DTSTAMP:20261212T114212Z
+DTSTART:20270125T033000Z
+DTEND:20270125T053000Z
+SUMMARY:Mandap Ropan · Suhani & Parthav
+LOCATION:Lotus Party Lawns\, Near Vasantpur Patiya\, Jamjodhpur\, Dist. Jamnagar
+DESCRIPTION:The mandap is raised and Ganesh is invited first\, so every ritual that follows is free of obstacles.\nhttps://www.google.com/maps/search/?api=1&query=Lotus+Party+Lawns+Jamjodhpur
+END:VEVENT
+END:VCALENDAR

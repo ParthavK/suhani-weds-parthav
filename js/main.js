@@ -507,14 +507,35 @@ function renderEvents() {
 
   root.addEventListener('click', ev => {
     const b = ev.target.closest('[data-cal]');
-    if (b) downloadICS([CONFIG.events[+b.dataset.cal]], `${CONFIG.events[+b.dataset.cal].id}.ics`);
+    if (b) addToCalendar([CONFIG.events[+b.dataset.cal]], CONFIG.events[+b.dataset.cal].id);
   });
-  $('#saveAll').addEventListener('click', () => downloadICS(CONFIG.events, 'parthav-suhani-wedding.ics'));
+  $('#saveAll').addEventListener('click', () => addToCalendar(CONFIG.events, 'all'));
 }
 
 function icsDate(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
 function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n'); }
-function downloadICS(events, filename) {
+// Open the calendar directly instead of downloading a file:
+// - Apple: navigating to a real .ics URL (calendar/*.ics, served as text/calendar) opens the
+//   native "Add to Calendar" sheet. If CONFIG.events changes, regenerate them from the
+//   browser console: buildICS(CONFIG.events) -> calendar/all.ics, and
+//   buildICS([e]) -> calendar/<e.id>.ics for each event
+// - Others: one event opens Google Calendar prefilled (the app on Android); several events
+//   can't go in one Google link, so they fall back to an .ics download
+const IS_APPLE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+function addToCalendar(events, name) {
+  if (IS_APPLE) { location.href = `calendar/${name}.ics`; return; }
+  if (events.length === 1) { window.open(gcalUrl(events[0]), '_blank', 'noopener'); return; }
+  downloadICS(events, `${name === 'all' ? 'parthav-suhani-wedding' : name}.ics`);
+}
+function gcalUrl(e) {
+  const s = new Date(e.start), end = new Date(s.getTime() + (e.hours || 2) * 3600e3);
+  const q = new URLSearchParams({
+    action: 'TEMPLATE', text: `${e.title} · ${CONFIG.names}`, dates: `${icsDate(s)}/${icsDate(end)}`,
+    location: `${VENUE.name}, ${VENUE.area}, ${VENUE.city}`, details: `${e.note}\n${VENUE.mapUrl}`, ctz: 'Asia/Kolkata',
+  });
+  return `https://calendar.google.com/calendar/render?${q}`;
+}
+function buildICS(events) {
   const stamp = icsDate(new Date());
   const loc = `${VENUE.name}, ${VENUE.area}, ${VENUE.city}`;
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Parthav & Suhani//Wedding//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
@@ -528,8 +549,11 @@ function downloadICS(events, filename) {
       `DESCRIPTION:${icsEsc(`${e.note}\n${VENUE.mapUrl}`)}`, 'END:VEVENT');
   });
   lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
+function downloadICS(events, filename) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
+  a.href = URL.createObjectURL(new Blob([buildICS(events)], { type: 'text/calendar;charset=utf-8' }));
   a.download = filename;
   document.body.appendChild(a);
   a.click();

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parthav & Suhani//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:jaan-2027@parthav-suhani
+DTSTAMP:20261212T114212Z
+DTSTART:20270126T100000Z
+DTEND:20270126T120000Z
+SUMMARY:Jaan Prasthan · Suhani & Parthav
+LOCATION:Lotus Party Lawns\, Near Vasantpur Patiya\, Jamjodhpur\, Dist. Jamnagar
+DESCRIPTION:The groom's procession sets out\, with music\, dancing and the whole family.\nhttps://www.google.com/maps/search/?api=1&query=Lotus+Party+Lawns+Jamjodhpur
+END:VEVENT
+END:VCALENDAR

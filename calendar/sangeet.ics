@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parthav & Suhani//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sangeet-2027@parthav-suhani
+DTSTAMP:20261212T114212Z
+DTSTART:20270125T143000Z
+DTEND:20270125T173000Z
+SUMMARY:Sangeet Sandhya · Suhani & Parthav
+LOCATION:Lotus Party Lawns\, Near Vasantpur Patiya\, Jamjodhpur\, Dist. Jamnagar
+DESCRIPTION:An evening of music\, dance and garba with both families. Comfortable footwear recommended.\nhttps://www.google.com/maps/search/?api=1&query=Lotus+Party+Lawns+Jamjodhpur
+END:VEVENT
+END:VCALENDAR
