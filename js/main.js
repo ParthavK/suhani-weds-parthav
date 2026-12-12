@@ -883,7 +883,7 @@ function setupMotion() {
   gsap.from('.v-dots circle', { scale: 0, transformOrigin: '50% 50%', stagger: .05, scrollTrigger: { trigger: '.venue__card', start: 'top 55%' } });
 
   /* footer */
-  gsap.from('.footer__emblem img', { scale: .5, rotate: -25, opacity: 0, duration: 1.5, ease: 'expo.out', scrollTrigger: { trigger: '.footer__emblem', start: 'top 85%' } });
+  gsap.from('.footer__emblem > img', { scale: .5, rotate: -25, opacity: 0, duration: 1.5, ease: 'expo.out', scrollTrigger: { trigger: '.footer__emblem', start: 'top 85%' } });
   ScrollTrigger.create({ trigger: '.footer__sign', start: 'top 85%', once: true, onEnter: () => petals(60) });
 
   /* dock + active section */
