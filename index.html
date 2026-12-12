@@ -1,53 +1,371 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <!-- PRIVACY: keep this page out of search engines (share via WhatsApp only). -->
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="googlebot" content="noindex, nofollow" />
+  <!-- PRIVACY: keep this page out of search engines (share via WhatsApp only). -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
 
-    <meta name="theme-color" content="#14110F" />
-    <title>Suhani & Parthav — Wedding Invitation</title>
-    <meta
-      name="description"
-      content="You are warmly invited to the wedding of Suhani Makwana & Parthav Kansagara — 26 January 2027, Jamjodhpur."
-    />
+  <title>Suhani &amp; Parthav · Shubh Vivah</title>
+  <meta name="description" content="You are warmly invited to the wedding of Suhani Makwana &amp; Parthav Kansagara · 25–26 January 2027, Jamjodhpur.">
+  <meta name="theme-color" content="#3E0A14">
 
-    <!--
-      WhatsApp / social link preview. These tags must be static HTML (crawlers
-      do not run JavaScript). Names, site URL and preview image (VITE_PREVIEW_IMAGE) come from
-      .env / .env.suhani-first; og:image and og:url must be full URLs.
-    -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://parthavk.github.io/suhani-weds-parthav/" />
-    <meta property="og:title" content="Suhani & Parthav — Wedding Invitation" />
-    <meta
-      property="og:description"
-      content="25–26 January 2027 · Lotus Party Lawns, Jamjodhpur. Join us for two days of rituals, music and blessings."
-    />
-    <meta property="og:image" content="https://parthavk.github.io/suhani-weds-parthav/images/preview.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Suhani & Parthav wedding emblem — 25–26 January 2027, Lotus Party Lawns, Jamjodhpur" />
-    <meta name="twitter:card" content="summary_large_image" />
+  <!-- WhatsApp / social preview: static, absolute URLs. Update og:url / og:image if you host elsewhere. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://parthavk.github.io/parthav-weds-suhani/">
+  <meta property="og:title" content="Suhani &amp; Parthav · Wedding Invitation">
+  <meta property="og:description" content="25–26 January 2027 · Lotus Party Lawns, Jamjodhpur. Join us for two days of rituals, music and blessings.">
+  <meta property="og:image" content="https://parthavk.github.io/parthav-weds-suhani/images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" type="image/png" href="images/brand/favicon.png" />
-    <!-- Start downloading the curtain logo right away; the door waits for it (SilkCurtain). -->
-    <link rel="preload" as="image" href="images/brand/monogram.png" fetchpriority="high" />
+  <link rel="icon" type="image/png" href="images/brand/favicon.png">
+  <link rel="preload" as="image" href="images/brand/monogram.png" fetchpriority="high">
+  <link rel="preload" as="image" href="images/couple/hero.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Serif+Gujarati:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="./assets/index-BZol5suT.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D-ykGKtX.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Pinyon+Script&family=Rasa:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+  <!-- shared SVG paint -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="g-mg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFD36B"/><stop offset=".5" stop-color="#F6A21E"/><stop offset="1" stop-color="#DB6A0C"/></radialGradient>
+      <radialGradient id="g-mgy" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFF1A6"/><stop offset=".5" stop-color="#FFC83A"/><stop offset="1" stop-color="#E99A10"/></radialGradient>
+      <linearGradient id="g-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86A745"/><stop offset="1" stop-color="#3D5C20"/></linearGradient>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E2A4"/><stop offset=".45" stop-color="#D6A64A"/><stop offset="1" stop-color="#9E6C1C"/></linearGradient>
+      <linearGradient id="g-diya" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DD8442"/><stop offset="1" stop-color="#8E3A12"/></linearGradient>
+      <radialGradient id="g-flame" cx="50%" cy="72%" r="65%"><stop offset="0" stop-color="#FFFCE6"/><stop offset=".35" stop-color="#FFD452"/><stop offset=".8" stop-color="#FF8A00"/><stop offset="1" stop-color="#FF5A00"/></radialGradient>
+      <radialGradient id="g-glow"><stop offset="0" stop-color="#FFC25A" stop-opacity=".65"/><stop offset="1" stop-color="#FFC25A" stop-opacity="0"/></radialGradient>
+      <linearGradient id="g-arch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--card)"/><stop offset=".55" style="stop-color:var(--paper)"/><stop offset="1" style="stop-color:var(--cream)"/></linearGradient>
+      <pattern id="p-jaali" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M10 0C10 5.5 14.5 10 20 10C14.5 10 10 14.5 10 20C10 14.5 5.5 10 0 10C5.5 10 10 5.5 10 0Z" fill="none" stroke="#B8862F" stroke-width=".6"/>
+        <circle cx="10" cy="10" r="1.1" fill="#B8862F"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- ===================== COVER ===================== -->
+  <div class="gate" id="gate" role="dialog" aria-label="Wedding invitation cover">
+    <div class="gate__mandala" data-mandala aria-hidden="true"></div>
+    <div class="gate__frame" aria-hidden="true"></div>
+    <div class="sparks" data-sparks="18" aria-hidden="true"></div>
+
+    <div class="gate__inner">
+      <p class="gate__invocation gu">॥ શ્રી ગણેશાય નમઃ ॥</p>
+      <div class="gate__arch">
+        <svg class="jharokha" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">
+          <path class="jharokha__fill" d="M14 420V178C14 104 70 76 112 52C132 40 144 26 150 8C156 26 168 40 188 52C230 76 286 104 286 178V420Z"/>
+          <path class="jharokha__line" d="M14 420V178C14 104 70 76 112 52C132 40 144 26 150 8C156 26 168 40 188 52C230 76 286 104 286 178V420"/>
+          <path class="jharokha__line jharokha__line--in" d="M26 420V182C26 114 78 88 118 64C136 53 146 41 150 26C154 41 164 53 182 64C222 88 274 114 274 182V420"/>
+        </svg>
+        <img class="gate__mono" src="images/brand/monogram.png" alt="P &amp; S monogram" width="539" height="591">
+      </div>
+      <p class="gate__kicker">Shubh Vivah</p>
+      <p class="gate__names">Suhani <span>&amp;</span> Parthav</p>
+      <p class="gate__date">25 · 26 January 2027 &nbsp;·&nbsp; Jamjodhpur</p>
+      <button class="gate__btn" id="openBtn" type="button">
+        <span>Open the Invitation</span>
+      </button>
+    </div>
+  </div>
+  <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+
+  <!-- ===================== FLOATING ===================== -->
+  <button class="fab" id="musicBtn" type="button" aria-label="Play music" hidden>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+
+  <nav class="dock" id="dock" aria-label="Sections">
+    <a href="#top">Home</a>
+    <a href="#events">Events</a>
+    <a href="#moments">Moments</a>
+    <a href="#venue">Venue</a>
+    <button type="button" class="dock__share" data-share aria-label="Share invitation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+    </button>
+  </nav>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <header class="hero" id="top">
+      <div class="hero__frame hero__frame--back" aria-hidden="true"></div>
+      <div class="hero__mandala" data-mandala aria-hidden="true"></div>
+      <div class="hero__frame hero__frame--front" aria-hidden="true"></div>
+      <div class="sparks sparks--gold" data-sparks="14" aria-hidden="true"></div>
+
+      <div class="hero__head">
+        <p class="invocation gu">॥ શ્રી ગણેશાય નમઃ ॥</p>
+        <p class="kicker">Together with their families</p>
+      </div>
+
+      <div class="hero__stage">
+        <img class="hero__couple" src="images/couple/hero.png" alt="Illustration of Suhani and Parthav in their wedding attire" width="632" height="1200">
+        <h1 class="hero__names" aria-label="Suhani weds Parthav">
+          <span class="hero__n1">Suhani</span>
+          <span class="hero__weds">weds</span>
+          <span class="hero__n2">Parthav</span>
+        </h1>
+      </div>
+
+      <div class="hero__foot">
+        <p class="hero__gu gu">સુહાની <span>સંગ</span> પાર્થવ</p>
+        <div class="hero__date">
+          <span>Monday &amp; Tuesday</span>
+          <strong>25 · 26 January 2027</strong>
+          <span>Lotus Party Lawns · Jamjodhpur</span>
+        </div>
+        <a class="scroll-cue" href="#invite" aria-label="Scroll down"><span></span></a>
+      </div>
+    </header>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Suhani <b class="mq-weds">weds</b> Parthav <b>✦</b> 25 · 26 . 01 . 2027 <b>✦</b> <em class="gu">શુભ લગ્ન</em> <b>✦</b> Jamjodhpur <b>✦</b> Together Forever <b>✦</b>&nbsp;</span>
+        <span>Suhani <b class="mq-weds">weds</b> Parthav <b>✦</b> 25 · 26 . 01 . 2027 <b>✦</b> <em class="gu">શુભ લગ્ન</em> <b>✦</b> Jamjodhpur <b>✦</b> Together Forever <b>✦</b>&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ===================== INVITATION ===================== -->
+    <section class="section invite" id="invite">
+      <div class="side-mandalas" aria-hidden="true">
+        <div class="side-mandala side-mandala--l" data-mandala></div>
+        <div class="side-mandala side-mandala--r" data-mandala></div>
+      </div>
+
+      <div class="wrap wrap--narrow center">
+        <p class="kicker" data-anim>With the blessings of our elders</p>
+        <p class="gu gu--title" data-anim>સ્નેહ ભર્યું આમંત્રણ</p>
+        <h2 class="title" data-anim>Two families, <span class="script-accent">one grand celebration</span></h2>
+        <div class="divider" data-divider aria-hidden="true"></div>
+        <p class="lede" id="lede">
+          <span class="lede__line">By the boundless grace of <b>Shrinathji Bawa</b> and <b>Shri Umiya Mataji</b>,</span>
+          <span class="lede__line">Suhani and Parthav will step into married life with Vedic rites on</span>
+          <span class="lede__line"><b>Tuesday, Posh Vad 4, Vikram Samvat 2083.</b></span>
+        </p>
+      </div>
+
+      <div class="wrap families">
+        <article class="family family--bride">
+          <div class="family__arch" aria-hidden="true"></div>
+          <p class="family__role">The Bride</p>
+          <h3 class="family__first">Suhani</h3>
+          <p class="family__last">Makwana</p>
+          <p class="family__gu gu">સુહાની મકવાણા</p>
+          <div class="family__rule" aria-hidden="true"><i></i></div>
+          <p class="family__rel">Daughter of</p>
+          <p class="family__parent"><small>A.Sau.</small> Nayanaben</p>
+          <p class="family__and">&amp;</p>
+          <p class="family__parent"><small>Shri</small> Shaileshbhai Maganbhai Makwana</p>
+          <p class="family__city">Surat <i>·</i> native Sidsar</p>
+        </article>
+
+        <div class="families__knot">
+          <img src="images/couple/story.png" alt="Illustration of Suhani and Parthav in Ajrakh outfits" width="640" height="1200" loading="lazy">
+        </div>
+
+        <article class="family family--groom">
+          <div class="family__arch" aria-hidden="true"></div>
+          <p class="family__role">The Groom</p>
+          <h3 class="family__first">Parthav</h3>
+          <p class="family__last">Kansagara</p>
+          <p class="family__gu gu">પાર્થવ કણસાગરા</p>
+          <div class="family__rule" aria-hidden="true"><i></i></div>
+          <p class="family__rel">Son of</p>
+          <p class="family__parent"><small>A.Sau.</small> Ektaben</p>
+          <p class="family__and">&amp;</p>
+          <p class="family__parent"><small>Shri</small> Shaileshbhai Keshavjibhai Kansagara</p>
+          <p class="family__city">Ahmedabad <i>·</i> native Devda</p>
+        </article>
+      </div>
+
+      <div class="wrap wrap--narrow center">
+        <p class="invite__close" data-anim>
+          <span class="invite__line">The <span class="script-accent">Kansagara</span> &amp; <span class="script-accent">Makwana</span> families joyfully invite you,</span>
+          <span class="invite__line">with your family, to bless the newlyweds</span>
+          <span class="invite__line">as they begin their journey through life together.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SAVE THE DATE ===================== -->
+    <section class="std" id="date" aria-labelledby="stdTitle">
+      <div class="sparks sparks--gold" data-sparks="12" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="std__card">
+          <div class="std__spray std__spray--tl" data-spray aria-hidden="true"></div>
+          <div class="std__spray std__spray--br" data-spray aria-hidden="true"></div>
+
+          <figure class="std__photo">
+            <div class="std__window">
+              <div class="std__arch" data-arch-window="g-stdwin" aria-hidden="true"></div>
+              <img src="images/couple/proposal.png" alt="Illustration of Parthav proposing to Suhani under a floral arch: Better Together" width="830" height="1100" loading="lazy">
+            </div>
+            <figcaption class="std__yes">She said <em>yes!</em>
+              <svg class="std__ring" viewBox="0 0 40 44" aria-hidden="true">
+                <path class="gem" d="M13 9l4-6h6l4 6-7 8z"/>
+                <path d="M13 9h14M17 3l3 6 3-6M20 9v8" class="facet"/>
+                <circle cx="20" cy="29" r="11" class="band"/>
+                <path class="glint" d="M33 4l1.2 3 3 1.2-3 1.2L33 12.4l-1.2-3-3-1.2 3-1.2z"/>
+              </svg>
+            </figcaption>
+          </figure>
+
+          <div class="std__info">
+            <p class="std__script" id="stdTitle">Save the Date</p>
+            <p class="std__sub">Hast Melap &nbsp;·&nbsp; Tuesday &nbsp;·&nbsp; 7:30 PM IST</p>
+
+            <div class="cal" role="img" aria-label="Calendar: Tuesday, 26 January 2027">
+              <p class="cal__head">January <i>✦</i> 2027</p>
+              <div class="cal__grid" aria-hidden="true">
+                <span class="cal__wd">S</span><span class="cal__wd">M</span><span class="cal__wd">T</span><span class="cal__wd">W</span><span class="cal__wd">T</span><span class="cal__wd">F</span><span class="cal__wd">S</span>
+                <span class="cal__pad"></span><span class="cal__pad"></span><span class="cal__pad"></span><span class="cal__pad"></span><span class="cal__pad"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span class="cal__mark"><b>26</b><svg class="cal__ring" viewBox="0 0 52 46" aria-hidden="true"><path d="M30 5C17 2 5 10 5 23C5 35 16 42 28 41C40 40 48 31 47 20C46 10 37 4 25 6C19 7 14 9 11 12"/></svg></span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+              </div>
+            </div>
+
+            <div class="cd" id="countdown">
+              <div><b data-cd="d">--</b><span>Days</span><i class="gu">દિવસ</i></div>
+              <div><b data-cd="h">--</b><span>Hours</span><i class="gu">કલાક</i></div>
+              <div><b data-cd="m">--</b><span>Minutes</span><i class="gu">મિનિટ</i></div>
+              <div><b data-cd="s">--</b><span>Seconds</span><i class="gu">સેકન્ડ</i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EVENTS ===================== -->
+    <section class="section events" id="events">
+      <div class="side-mandalas" aria-hidden="true">
+        <div class="side-mandala side-mandala--l" data-mandala></div>
+        <div class="side-mandala side-mandala--r" data-mandala></div>
+      </div>
+      <div class="wrap center events__head">
+        <p class="kicker" data-anim>The Celebrations</p>
+        <p class="gu gu--title" data-anim>માંગલિક પ્રસંગો</p>
+        <h2 class="title" data-anim>Six occasions, <span class="script-accent">two auspicious days</span></h2>
+        <div class="divider" data-divider aria-hidden="true"></div>
+        <div class="days" data-anim>
+          <div><b>25</b><span>Monday<br>Day One</span></div>
+          <i aria-hidden="true"></i>
+          <div><b>26</b><span>Tuesday<br>Day Two</span></div>
+        </div>
+      </div>
+      <div class="wrap stack" id="eventStack"><!-- rendered from js/main.js --></div>
+      <div class="wrap center">
+        <button class="btn btn--ghost" type="button" id="saveAll">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          Save all dates to calendar
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== MOMENTS (pinned horizontal) ===================== -->
+    <section class="moments" id="moments" aria-label="Captured moments">
+      <div class="moments__pin">
+        <div class="moments__track" id="reel">
+          <div class="moments__intro">
+            <p class="kicker">Captured Moments</p>
+            <p class="gu gu--title">ક્ષણોની યાદ</p>
+            <h2 class="title">From a first yes <span class="script-accent">to forever</span></h2>
+            <p class="moments__hint">Keep scrolling <span aria-hidden="true">→</span></p>
+            <img class="moments__couple" src="images/couple/casual.png" alt="Illustration of Suhani and Parthav in casual clothes" width="534" height="1100" loading="lazy">
+          </div>
+          <!-- photos rendered from js/main.js -->
+          <div class="moments__end" id="reelEnd">
+            <img class="moments__twirl" src="images/couple/twirl.png" alt="Illustration of Parthav twirling Suhani under a floral arch" width="794" height="1100" loading="lazy">
+            <p class="script-big">and forever</p>
+            <p class="moments__end-sub">begins on 26 · 01 · 2027</p>
+          </div>
+        </div>
+        <div class="moments__bar" aria-hidden="true">
+          <span class="moments__count" id="reelCount">01 / 08</span>
+          <span class="moments__line"><i id="reelProgress"></i></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VENUE ===================== -->
+    <section class="section venue" id="venue">
+      <div class="wrap wrap--narrow center">
+        <p class="kicker" data-anim>The Venue</p>
+        <p class="gu gu--title" data-anim>સ્થળ</p>
+        <div class="venue__card" data-anim>
+          <svg class="venue__art" viewBox="0 0 320 170" aria-hidden="true">
+            <path class="v-line" d="M8 160h304"/>
+            <path class="v-line" d="M44 160V92c0-34 26-60 60-60h112c34 0 60 26 60 60v68"/>
+            <path class="v-line" d="M160 32V12M154 18l6-8 6 8"/>
+            <path class="v-thin" d="M44 96C94 122 226 122 276 96"/>
+            <path class="v-thin" d="M58 78C108 104 212 104 262 78"/>
+            <path class="v-thin" d="M140 160v-30a20 20 0 0 1 40 0v30M100 160v-22M220 160v-22M80 160v-14M240 160v-14"/>
+            <g class="v-dots">
+              <circle cx="66" cy="106" r="2.4"/><circle cx="96" cy="113" r="2.4"/><circle cx="128" cy="117" r="2.4"/><circle cx="160" cy="118" r="2.4"/><circle cx="192" cy="117" r="2.4"/><circle cx="224" cy="113" r="2.4"/><circle cx="254" cy="106" r="2.4"/>
+              <circle cx="82" cy="88" r="2"/><circle cx="112" cy="95" r="2"/><circle cx="144" cy="99" r="2"/><circle cx="176" cy="99" r="2"/><circle cx="208" cy="95" r="2"/><circle cx="238" cy="88" r="2"/>
+            </g>
+          </svg>
+          <h3 class="venue__name">Lotus Party Lawns</h3>
+          <p class="venue__addr">Near Vasantpur Patiya<br>Jamjodhpur, Dist. Jamnagar</p>
+          <p class="venue__note">All six celebrations are hosted here</p>
+          <div class="venue__actions">
+            <a class="btn btn--wine" id="mapBtn" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              Get Directions
+            </a>
+            <button class="btn btn--ghost" type="button" data-share>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+              Share Invite
+            </button>
+          </div>
+        </div>
+
+        <!-- RSVP appears only when CONFIG.rsvpWhatsApp is set in js/main.js -->
+        <div class="rsvp" id="rsvp" hidden>
+          <p class="kicker">Kindly respond</p>
+          <h3 class="rsvp__title">Will you join us?</h3>
+          <div class="venue__actions">
+            <a class="btn btn--wine" data-rsvp="yes" href="#" target="_blank" rel="noopener">Joyfully Accept</a>
+            <a class="btn btn--ghost" data-rsvp="no" href="#" target="_blank" rel="noopener">Send Blessings</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BLESSING ===================== -->
+    <footer class="footer">
+      <div class="sparks sparks--gold" data-sparks="12" aria-hidden="true"></div>
+      <div class="wrap wrap--narrow center">
+        <div class="footer__emblem" data-anim>
+          <div class="footer__ring" data-mandala aria-hidden="true"></div>
+          <img src="images/brand/emblem.png" alt="Parthav &amp; Suhani · Together Forever" width="900" height="900" loading="lazy">
+        </div>
+        <p class="footer__gu gu" data-anim>આ નવદંપતીની જીવન યાત્રાને આપના આશિષથી વધાવવા આપ સર્વેને અમારું સ્નેહ ભર્યું આમંત્રણ છે.</p>
+        <p class="footer__en" data-anim>Your presence and blessings will make our celebration complete.</p>
+        <p class="footer__with" data-anim>With love &amp; blessings</p>
+        <p class="footer__sign" data-anim>the Kansagara &amp; Makwana Families</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+    <button class="lightbox__close round" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="lightbox__prev round" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption><b id="lbCap"></b><span id="lbNote"></span></figcaption>
+    </figure>
+    <button class="lightbox__next round" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
 </html>
