@@ -52,7 +52,7 @@
   --ease: cubic-bezier(.22, .8, .24, 1);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --intro-w: min(84vw, 470px);
-  --reel-bar-zone: calc(124px + var(--safe-b));
+  --reel-bar-zone: calc(150px + var(--safe-b));
   --safe-t: env(safe-area-inset-top, 0px);
 }
 
@@ -837,8 +837,28 @@ button { font: inherit; color: inherit; }
 .script-big { position: relative; margin: 0; font-family: var(--script); font-size: clamp(56px, 15vw, 84px); line-height: 1; color: var(--wine); }
 .moments__end-sub { position: relative; margin: 8px 0 0; font-family: var(--caps); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-text); }
 
+/* phones: gentler scatter so the tall shots clear the progress bar */
+@media (max-width: 599px) {
+  .shot:nth-of-type(odd) { transform: translateY(-12px) rotate(-1.6deg); }
+  .shot:nth-of-type(even) { transform: translateY(12px) rotate(1.6deg); }
+}
+
+/* short viewports: scale the reel down so a card fits between top edge and bar */
+@media (max-height: 700px) {
+  :root { --reel-bar-zone: calc(132px + var(--safe-b)); }
+  .shot { width: min(52vw, 200px); }
+  .shot figcaption { padding-top: 10px; }
+  .shot__cap { font-size: 21px; }
+  .shot__note { margin-top: 4px; font-size: 15px; line-height: 1.4; }
+  .moments__couple { height: min(34svh, 250px); }
+  .moments__twirl { height: min(40svh, 300px); }
+  .moments__intro .title { font-size: clamp(30px, 8vw, 42px); }
+  .shot:nth-of-type(odd) { transform: translateY(-7px) rotate(-1.6deg); }
+  .shot:nth-of-type(even) { transform: translateY(7px) rotate(1.6deg); }
+}
+
 .moments__bar { display: flex; align-items: center; gap: 16px; width: min(88vw, 720px); margin: 26px auto 0; }
-.has-gsap .moments__bar { position: absolute; left: 50%; bottom: calc(52px + var(--safe-b)); margin: 0; transform: translateX(-50%); }
+.has-gsap .moments__bar { position: absolute; left: 50%; bottom: calc(88px + var(--safe-b)); margin: 0; transform: translateX(-50%); }
 .moments__count { font-family: var(--caps); font-size: 12px; font-weight: 600; letter-spacing: .18em; color: var(--wine); min-width: 64px; }
 .moments__line { flex: 1; height: 2px; background: var(--line-soft); border-radius: 2px; overflow: hidden; }
 .moments__line i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--gold), var(--wine)); transform-origin: 0 50%; transform: scaleX(0); }
