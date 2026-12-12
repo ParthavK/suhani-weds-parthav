@@ -13,7 +13,7 @@ const VENUE = {
 const CONFIG = {
   names: 'Suhani & Parthav',
   mainEvent: '2027-01-26T19:30:00+05:30',            // countdown target (Hast Melap)
-  siteUrl: 'https://parthavk.github.io/parthav-weds-suhani/',
+  siteUrl: 'https://parthavk.github.io/suhani-weds-parthav/',
   shareText: '🪔 You are warmly invited to the wedding of Suhani & Parthav · 25–26 January 2027, Lotus Party Lawns, Jamjodhpur.',
 
   // Optional: WhatsApp number with country code, digits only (e.g. '919876543210'). Empty hides RSVP.
