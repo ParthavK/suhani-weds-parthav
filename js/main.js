@@ -128,6 +128,14 @@ function mandalaSVG() {
   </svg>`;
 }
 
+// Each mandala is 150+ SVG nodes and there are 11 of them; as live SVG they made every
+// frame's layer pass expensive on phones. Bake each into one <img> in its host's colour.
+function paintMandala(el) {
+  if (getComputedStyle(el).display === 'none') return;
+  const svg = mandalaSVG().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replaceAll('currentColor', getComputedStyle(el).color);
+  el.innerHTML = `<img alt="" decoding="async" src="data:image/svg+xml,${encodeURIComponent(svg)}">`;
+}
+
 function diyaSVG() {
   return `<svg class="diya" viewBox="0 0 60 64">
     <circle class="glow" cx="30" cy="20" r="22" fill="url(#g-glow)"/>
@@ -425,7 +433,7 @@ const I_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.
 const I_CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
 
 function paintOrnaments() {
-  $$('[data-mandala]').forEach(el => { el.innerHTML = mandalaSVG(); });
+  $$('[data-mandala]').forEach(paintMandala);
   $$('[data-diya]').forEach(el => { el.innerHTML = diyaSVG(); });
   $$('[data-pile]').forEach(el => { el.innerHTML = pileSVG(); });
   $$('[data-divider]').forEach(el => { el.innerHTML = lotusDivider(); });
@@ -739,6 +747,7 @@ function splitWords(el) {
 function setupMotion() {
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
+  gsap.config({ nullTargetWarn: false });
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   // Lenis only smooths mouse wheels (touch stays native), yet keeps a main-thread frame
@@ -759,7 +768,7 @@ function setupMotion() {
     .to('.hero__n2', { xPercent: 28, ease: 'none' }, 0)
     .to('.hero__names', { opacity: .1, ease: 'none' }, 0)
     .to('.hero__couple', { yPercent: -6, ease: 'none' }, 0)  // no zoom: resizing it on scroll looked jumpy on phones
-    .to('.hero__mandala svg', { rotate: 140, scale: 1.15, ease: 'none' }, 0);
+    .to('.hero__mandala > *', { rotate: 140, scale: 1.15, ease: 'none' }, 0);
 
   /* marquee runs as a CSS animation on the compositor: driving it from JS forced a
      full main-thread frame (and re-layerising ~3k SVG nodes) every frame, forever */
@@ -777,7 +786,7 @@ function setupMotion() {
   });
 
   /* all section mandalas turn with scroll */
-  $$('.side-mandala svg, .ev__mandala svg').forEach(svg => {
+  $$('.side-mandala > *, .ev__mandala > *').forEach(svg => {
     gsap.to(svg, { rotate: 180, ease: 'none', scrollTrigger: { trigger: svg.closest('section, .ev'), start: 'top bottom', end: 'bottom top', scrub: .6 } });
   });
 
@@ -919,20 +928,23 @@ function setupMotion() {
 function heroIntro() {
   if (!hasGsap()) return;
   const { gsap } = window;
-  gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .from('.hero__mandala svg', { scale: .5, rotate: -90, opacity: 0, duration: 2.2 }, 0)
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.from('.hero__mandala > *', { scale: .5, rotate: -90, opacity: 0, duration: 2.2 }, 0)
     .from('.hero__head > *', { y: 24, opacity: 0, stagger: .12, duration: .9 }, .2)
     .from('.hero > .hero__frame', { opacity: 0, duration: 1.6, ease: 'power2.out' }, 0)
-    .from('.hero > .hero__frame--front .bloom', { scale: 0, rotate: -40, transformOrigin: '50% 50%', duration: 1.4, stagger: .06, ease: 'back.out(1.6)' }, .35)
     .from('.hero__couple', { y: 140, opacity: 0, duration: 1.5 }, .55)
     .from('.hero__n1', { x: -80, opacity: 0, duration: 1.3 }, .8)
     .from('.hero__n2', { x: 80, opacity: 0, duration: 1.3 }, .95)
     .from('.hero__foot > *', { y: 30, opacity: 0, stagger: .12, duration: .9 }, 1.2);
+  // blooms are parts of a 600-node SVG: animating them repaints all of it each frame,
+  // which Android can't keep up with while the cover is zooming away
+  if (!isAndroid()) tl.from('.hero > .hero__frame--front .bloom', { scale: 0, rotate: -40, transformOrigin: '50% 50%', duration: 1.4, stagger: .06, ease: 'back.out(1.6)' }, .35);
 }
 
 /* ==========================================================================
    COVER
    ========================================================================== */
+const isAndroid = () => document.documentElement.classList.contains('is-android');
 let motionReady = false;
 function initMotion() {
   if (motionReady || !hasGsap()) return;
@@ -949,15 +961,15 @@ function openGate() {
   window.scrollTo(0, 0);
   playMusic();
 
-  const done = () => { gate.classList.add('is-gone'); lenis?.start(); };
+  const done = () => { gate.classList.add('is-gone'); lenis?.start(); if (isAndroid()) petals(18); };
   if (hasGsap()) {
     const { gsap } = window;
     const arch = $('.gate__arch').getBoundingClientRect();
     const ox = arch.left + arch.width / 2, oy = arch.top + arch.height * .5;
     gsap.timeline({ onComplete: done })
       .to('.gate__inner > :not(.gate__arch)', { opacity: 0, y: 20, duration: .45, stagger: .04, ease: 'power2.in' }, 0)
-      .to(gate, { scale: document.documentElement.classList.contains('is-android') ? 2.2 : 5, opacity: 0, transformOrigin: `${ox}px ${oy}px`, duration: 1.4, ease: 'power3.in' }, .25)
-      .add(() => { heroIntro(); petals(); }, .9);
+      .to(gate, { scale: isAndroid() ? 2.2 : 5, opacity: 0, transformOrigin: `${ox}px ${oy}px`, duration: 1.4, ease: 'power3.in' }, .25)
+      .add(() => { heroIntro(); if (!isAndroid()) petals(); }, .9);
   } else {
     gate.style.transition = 'opacity .8s ease';
     gate.style.opacity = '0';
@@ -975,7 +987,7 @@ document.addEventListener('DOMContentLoaded', () => {
   paintOrnaments();
   renderEvents();
   renderMoments();
-  $$('.ev__mandala').forEach(el => { if (!el.innerHTML) el.innerHTML = mandalaSVG(); });
+  $$('.ev__mandala').forEach(el => { if (!el.innerHTML) paintMandala(el); });
   countdown();
   // pause CSS loops in whatever is off-screen
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting)), { rootMargin: '100px 0px' });
@@ -988,7 +1000,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // cover entrance
     const { gsap } = window;
     gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => setTimeout(initMotion, 60) })
-      .from('.gate__mandala svg', { scale: .6, opacity: 0, rotate: -60, duration: 2.4 }, 0)
+      .from('.gate__mandala > *', { scale: .6, opacity: 0, rotate: -60, duration: 2.4 }, 0)
       .from('.gate__invocation', { y: 16, opacity: 0, duration: .8 }, .3)
       .from('.gate__arch', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.2, ease: 'expo.out' }, .4)
       .from('.gate__mono', { scale: .7, opacity: 0, duration: 1.2 }, .9)

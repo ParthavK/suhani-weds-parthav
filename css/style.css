@@ -52,7 +52,9 @@
   --ease: cubic-bezier(.22, .8, .24, 1);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --intro-w: min(84vw, 470px);
-  --reel-bar-zone: calc(150px + var(--safe-b));
+  /* iOS changes safe-area-inset-bottom (0 <-> 34px) as its toolbar hides on scroll, so
+     it must not feed layout sizes or content resizes mid-scroll; fixed allowance instead */
+  --reel-bar-zone: 170px;
   --safe-t: env(safe-area-inset-top, 0px);
 }
 
@@ -176,7 +178,7 @@ button { font: inherit; color: inherit; }
 .toran svg { display: block; width: 100%; height: auto; overflow: visible; }
 .toran .sway { animation: sway 3.8s ease-in-out infinite alternate; }
 
-.mandala svg, [data-mandala] svg { width: 100%; height: 100%; display: block; }
+.mandala svg, [data-mandala] svg, [data-mandala] img { width: 100%; height: 100%; display: block; }
 [data-mandala] { color: var(--gold); }
 
 .divider { width: 220px; height: 28px; margin: 18px auto 22px; color: var(--gold); }
@@ -334,7 +336,7 @@ button { font: inherit; color: inherit; }
   position: relative;
   height: 100svh; min-height: 580px;
   display: flex; flex-direction: column; align-items: center;
-  padding: calc(var(--hero-top, 110px) + var(--safe-t)) calc(var(--gutter) + 18px) calc(16px + var(--safe-b));
+  padding: calc(var(--hero-top, 110px) + var(--safe-t)) calc(var(--gutter) + 18px) 24px;  /* not safe-b: see --reel-bar-zone */
   overflow: hidden;
   background: var(--paper);
 }
@@ -849,7 +851,7 @@ button { font: inherit; color: inherit; }
 
 /* short viewports: scale the reel down so a card fits between top edge and bar */
 @media (max-height: 700px) {
-  :root { --reel-bar-zone: calc(132px + var(--safe-b)); }
+  :root { --reel-bar-zone: 152px; }
   .shot { width: min(62vw, 240px, calc((100svh - 300px) * 0.72)); }
   .shot figcaption { padding-top: 10px; }
   .shot__cap { font-size: 21px; }
@@ -996,9 +998,11 @@ button { font: inherit; color: inherit; }
 /* elements GSAP scales/rotates on scroll get their own layer, so the GPU moves a
    cached bitmap instead of repainting (and re-running drop-shadow) every frame */
 .has-gsap .hero__couple,
-.has-gsap .hero__mandala svg,
-.has-gsap .side-mandala svg,
-.has-gsap .ev__mandala svg,
+.has-gsap .hero__mandala > *,
+.has-gsap .side-mandala > *,
+.has-gsap .ev__mandala > *,
+.has-gsap .gate__mandala > *,
+.has-gsap .hero__frame,
 .has-gsap .shot__frame,
 .has-gsap .shot__frame img,
 .has-gsap .moments__twirl,
@@ -1018,5 +1022,6 @@ button { font: inherit; color: inherit; }
 .is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
 /* Android Chrome repaints the whole drawing for animations on SVG parts; keep them still there */
 .is-android .toran .sway, .is-android .diya .flame, .is-android .diya .glow,
-.is-android .hero__frame .bird, .is-android .std__ring .glint, .is-android .v-dots circle,
-.is-android .gate__btn::after { animation: none; }
+.is-android .hero__frame .bird, .is-android .std__ring .glint, .is-android .v-dots circle { animation: none; }
+/* a paused shimmer froze as a half streak on the button; hide it on Android */
+.is-android .gate__btn::after { display: none; }
