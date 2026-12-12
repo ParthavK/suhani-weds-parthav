@@ -842,6 +842,20 @@ function setupMotion() {
     scrollTrigger: {
       trigger: '.moments', start: 'top top', end: () => '+=' + dist(),
       pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+      // settle with a panel centred, so a card never rests half off-screen
+      snap: reduceMotion ? undefined : {
+        snapTo: p => {
+          const d = dist();
+          if (!d) return p;
+          let best = p, delta = Infinity;
+          for (const el of track.children) {
+            const t = Math.min(1, Math.max(0, (el.offsetLeft + el.offsetWidth / 2 - innerWidth / 2) / d));
+            if (Math.abs(t - p) < delta) { delta = Math.abs(t - p); best = t; }
+          }
+          return best;
+        },
+        duration: { min: .15, max: .4 }, delay: .06, ease: 'power2.inOut',
+      },
       onUpdate: self => {
         bar.style.transform = `scaleX(${self.progress})`;
         count.textContent = `${String(Math.min(total, Math.max(1, Math.ceil(self.progress * total)))).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;

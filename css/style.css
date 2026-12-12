@@ -813,7 +813,7 @@ button { font: inherit; color: inherit; }
 .moments__hint span { display: inline-block; animation: nudgeX 1.4s ease-in-out infinite; }
 .moments__couple { width: auto; height: min(42svh, 360px); margin: 14px auto 0; filter: drop-shadow(var(--shadow-art)); }
 
-.shot { flex: none; width: min(64vw, 310px); margin: 0; cursor: zoom-in; scroll-snap-align: center; }
+.shot { flex: none; width: min(80vw, 360px); margin: 0; cursor: zoom-in; scroll-snap-align: center; }
 .shot:nth-of-type(odd) { transform: translateY(-22px) rotate(-1.6deg); }
 .shot:nth-of-type(even) { transform: translateY(26px) rotate(1.6deg); }
 .shot__frame {
@@ -846,7 +846,7 @@ button { font: inherit; color: inherit; }
 /* short viewports: scale the reel down so a card fits between top edge and bar */
 @media (max-height: 700px) {
   :root { --reel-bar-zone: calc(132px + var(--safe-b)); }
-  .shot { width: min(52vw, 200px); }
+  .shot { width: min(62vw, 240px, calc((100svh - 300px) * 0.72)); }
   .shot figcaption { padding-top: 10px; }
   .shot__cap { font-size: 21px; }
   .shot__note { margin-top: 4px; font-size: 15px; line-height: 1.4; }
@@ -970,6 +970,10 @@ button { font: inherit; color: inherit; }
 }
 @media (min-width: 1000px) {
   .shot { width: 330px; }
+}
+/* short landscape laptops: keep the card off the top edge */
+@media (min-width: 1000px) and (max-height: 790px) {
+  .shot { width: 290px; }
 }
 
 /* ==========================================================================
