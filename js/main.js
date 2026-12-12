@@ -686,6 +686,7 @@ function shareSetup() {
 function petals(count) {
   if (reduceMotion) return;
   const cv = $('#petals'), ctx = cv.getContext('2d');
+  cv.style.display = 'block';  // hidden when idle: an empty full-screen canvas still costs a layer every frame
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const W = innerWidth, H = innerHeight;
   cv.width = W * dpr; cv.height = H * dpr;
@@ -715,7 +716,7 @@ function petals(count) {
       ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.283); ctx.fill();
       ctx.restore();
     });
-    if (alive && t < 8) requestAnimationFrame(frame); else ctx.clearRect(0, 0, W, H);
+    if (alive && t < 8) requestAnimationFrame(frame); else { ctx.clearRect(0, 0, W, H); cv.style.display = 'none'; }
   };
   requestAnimationFrame(frame);
 }
@@ -955,6 +956,7 @@ function openGate() {
   const gate = $('#gate');
   if (gate.dataset.open) return;
   gate.dataset.open = '1';
+  document.documentElement.classList.remove('preload');
   initMotion();
   document.body.classList.remove('is-locked');
   window.scrollTo(0, 0);
@@ -982,7 +984,6 @@ function openGate() {
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   if (hasGsap()) document.documentElement.classList.add('has-gsap');
-  if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');
   paintOrnaments();
   renderEvents();
   renderMoments();
@@ -994,16 +995,21 @@ document.addEventListener('DOMContentLoaded', () => {
   shareSetup();
   // building ~100 ScrollTriggers is heavy on phones; do it after the cover has animated in
   // (or on tap, whichever comes first) so the cover entrance doesn't stutter
+  const reveal = () => document.documentElement.classList.remove('preload');
   if (hasGsap()) {
-    // cover entrance
+    // cover entrance: wait (briefly) for fonts so the names don't swap mid-animation, then set
+    // the from-states and reveal in the same frame, so the cover only ever appears once
     const { gsap } = window;
+    Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))]).then(() => {
     gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => setTimeout(initMotion, 60) })
       .from('.gate__mandala > *', { scale: .6, opacity: 0, rotate: -60, duration: 2.4 }, 0)
       .from('.gate__invocation', { y: 16, opacity: 0, duration: .8 }, .3)
       .from('.gate__arch', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.2, ease: 'expo.out' }, .4)
       .from('.gate__mono', { scale: .7, opacity: 0, duration: 1.2 }, .9)
       .from(['.gate__kicker', '.gate__names', '.gate__date', '.gate__btn'], { y: 24, opacity: 0, stagger: .12, duration: .9 }, 1.1);
-  }
+    reveal();
+    });
+  } else reveal();
 
   $('#openBtn').addEventListener('click', openGate);
   $('#openBtn').focus({ preventScroll: true });

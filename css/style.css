@@ -273,7 +273,7 @@ button { font: inherit; color: inherit; }
 }
 .gate.is-gone { display: none; }
 
-.petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 85; }
+.petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 85; display: none; }
 
 /* jharokha arch (shared) */
 .jharokha { overflow: visible; }
@@ -1006,8 +1006,9 @@ button { font: inherit; color: inherit; }
 .has-gsap .moments__twirl,
 .has-gsap .ev__card,
 .has-gsap .family { will-change: transform; }
-/* the cover zooms out when opened: keep it one cached layer instead of re-rasterising */
-.has-gsap .gate[data-open] { will-change: transform, opacity; }
+/* the cover zooms out when opened: a layer from the start, so the tap doesn't have to
+   rasterise the whole cover before the zoom can begin */
+.has-gsap .gate:not(.is-gone) { will-change: transform, opacity; }
 
 /* Android GPUs struggle with live blur over scrolling content; use solid fills */
 .is-android .dock,
@@ -1023,3 +1024,12 @@ button { font: inherit; color: inherit; }
 .is-android .hero__frame .bird, .is-android .std__ring .glint, .is-android .v-dots circle { animation: none; }
 /* a paused shimmer froze as a half streak on the button; hide it on Android */
 .is-android .gate__btn::after { display: none; }
+
+/* cover contents wait for main.js to play the entrance (see the inline script in <head>) */
+.preload .gate__mandala, .preload .gate__inner > * { opacity: 0; }
+
+/* Android: no full-screen grain layer and no drop-shadow filters. Weaker GPUs pay for
+   blending a full-screen layer every frame and for rasterising filtered images on scroll */
+.is-android body::after { display: none; }
+.is-android .hero__couple, .is-android .families__knot img, .is-android .std__window img,
+.is-android .moments__couple, .is-android .moments__twirl, .is-android .gate__arch { filter: none; }
