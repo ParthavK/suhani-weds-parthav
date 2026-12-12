@@ -83,7 +83,9 @@ body::after {
   pointer-events: none;
   z-index: 95;
   opacity: .16;
-  mix-blend-mode: multiply;
+  /* no mix-blend-mode: blending a fixed full-screen layer forces Android Chrome to
+     re-composite the whole viewport on every scroll frame */
+  transform: translateZ(0);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -804,7 +806,8 @@ button { font: inherit; color: inherit; }
   scrollbar-width: none;
 }
 .moments__track::-webkit-scrollbar { display: none; }
-.has-gsap .moments__pin { height: 100svh; padding: 0 0 var(--reel-bar-zone); display: flex; flex-direction: column; justify-content: center; }
+/* fill the screen even after the mobile URL bar collapses (svh left a gap above the dock) */
+.has-gsap .moments__pin { height: 100vh; height: 100lvh; padding: 0 0 var(--reel-bar-zone); display: flex; flex-direction: column; justify-content: center; }
 .has-gsap .moments__track { overflow: visible; width: max-content; padding: 0 12vw 0 max(6vw, calc(50vw - var(--intro-w) / 2)); will-change: transform; }
 
 .moments__intro { position: relative; flex: none; width: var(--intro-w); scroll-snap-align: center; text-align: center; }
@@ -813,7 +816,8 @@ button { font: inherit; color: inherit; }
 .moments__hint span { display: inline-block; animation: nudgeX 1.4s ease-in-out infinite; }
 .moments__couple { width: auto; height: min(42svh, 360px); margin: 14px auto 0; filter: drop-shadow(var(--shadow-art)); }
 
-.shot { flex: none; width: min(80vw, 360px); margin: 0; cursor: zoom-in; scroll-snap-align: center; }
+/* cap width by height so a card + caption always fits above the bar, even with toolbars showing */
+.shot { flex: none; width: min(80vw, 360px, calc((100svh - var(--reel-bar-zone) - 190px) * 0.75)); margin: 0; cursor: zoom-in; scroll-snap-align: center; }
 .shot:nth-of-type(odd) { transform: translateY(-22px) rotate(-1.6deg); }
 .shot:nth-of-type(even) { transform: translateY(26px) rotate(1.6deg); }
 .shot__frame {
@@ -858,7 +862,8 @@ button { font: inherit; color: inherit; }
 }
 
 .moments__bar { display: flex; align-items: center; gap: 16px; width: min(88vw, 720px); margin: 26px auto 0; }
-.has-gsap .moments__bar { position: absolute; left: 50%; bottom: calc(88px + var(--safe-b)); margin: 0; transform: translateX(-50%); }
+.has-gsap .moments__bar { position: absolute; left: 50%; bottom: calc(88px + var(--safe-b));
+  bottom: calc(88px + var(--safe-b) + 100lvh - 100dvh); /* ride just above the dock as toolbars slide */ margin: 0; transform: translateX(-50%); }
 .moments__count { font-family: var(--caps); font-size: 12px; font-weight: 600; letter-spacing: .18em; color: var(--wine); min-width: 64px; }
 .moments__line { flex: 1; height: 2px; background: var(--line-soft); border-radius: 2px; overflow: hidden; }
 .moments__line i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--gold), var(--wine)); transform-origin: 0 50%; transform: scaleX(0); }
@@ -983,3 +988,23 @@ button { font: inherit; color: inherit; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .petals { display: none; }
 }
+
+/* ==========================================================================
+   PERFORMANCE
+   ========================================================================== */
+/* elements GSAP scales/rotates on scroll get their own layer, so the GPU moves a
+   cached bitmap instead of repainting (and re-running drop-shadow) every frame */
+.has-gsap .hero__couple,
+.has-gsap .hero__mandala svg,
+.has-gsap .side-mandala svg,
+.has-gsap .ev__mandala svg,
+.has-gsap .shot__frame,
+.has-gsap .shot__frame img,
+.has-gsap .moments__twirl { will-change: transform; }
+
+/* Android GPUs struggle with live blur over scrolling content; use solid fills */
+.is-android .dock,
+.is-android .fab,
+.is-android .ev__day { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.is-android .dock, .is-android .fab { background: rgba(251, 245, 234, .97); }
+.is-android .ev__day { background: rgba(0, 0, 0, .32); }

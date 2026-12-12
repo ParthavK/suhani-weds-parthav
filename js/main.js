@@ -765,6 +765,8 @@ function setupMotion() {
     start: 0, end: 'max',
     onUpdate: self => {
       const boost = 1 + Math.min(6, Math.abs(self.getVelocity()) / 350);
+      // skip slow scrolls: otherwise a new tween is created on every scroll frame
+      if (boost < 1.15) return;
       gsap.to(mq, { timeScale: boost, duration: .2, overwrite: true, onComplete: () => gsap.to(mq, { timeScale: 1, duration: 1.2 }) });
     },
   });
@@ -967,6 +969,7 @@ function openGate() {
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   if (hasGsap()) document.documentElement.classList.add('has-gsap');
+  if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');
   paintOrnaments();
   renderEvents();
   renderMoments();
