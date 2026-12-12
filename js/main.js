@@ -954,7 +954,7 @@ function openGate() {
     const ox = arch.left + arch.width / 2, oy = arch.top + arch.height * .5;
     gsap.timeline({ onComplete: done })
       .to('.gate__inner > :not(.gate__arch)', { opacity: 0, y: 20, duration: .45, stagger: .04, ease: 'power2.in' }, 0)
-      .to(gate, { scale: 5, opacity: 0, transformOrigin: `${ox}px ${oy}px`, duration: 1.4, ease: 'power3.in' }, .25)
+      .to(gate, { scale: document.documentElement.classList.contains('is-android') ? 2.2 : 5, opacity: 0, transformOrigin: `${ox}px ${oy}px`, duration: 1.4, ease: 'power3.in' }, .25)
       .add(() => { heroIntro(); petals(); }, .9);
   } else {
     gate.style.transition = 'opacity .8s ease';

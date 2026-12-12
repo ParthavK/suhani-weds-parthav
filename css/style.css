@@ -1000,7 +1000,11 @@ button { font: inherit; color: inherit; }
 .has-gsap .ev__mandala svg,
 .has-gsap .shot__frame,
 .has-gsap .shot__frame img,
-.has-gsap .moments__twirl { will-change: transform; }
+.has-gsap .moments__twirl,
+.has-gsap .ev__card,
+.has-gsap .family { will-change: transform; }
+/* the cover zooms out when opened: keep it one cached layer instead of re-rasterising */
+.has-gsap .gate[data-open] { will-change: transform, opacity; }
 
 /* Android GPUs struggle with live blur over scrolling content; use solid fills */
 .is-android .dock,
