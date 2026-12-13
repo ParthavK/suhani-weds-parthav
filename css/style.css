@@ -770,10 +770,10 @@ button { font: inherit; color: inherit; }
 .chip svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* event themes: each ceremony keeps its colour, but all six share one depth and warmth.
-   Deep panels carry ivory; the two gold panels (haldi, hast) carry wine. */
+   Deep panels carry ivory; the two light panels (pastel-pink haldi, gold hast) carry wine. */
 .ev--mandap  { --bg: linear-gradient(150deg, #E39A3B, #C8691C 55%, #94460E); --on: var(--ivory); }
 .ev--sangeet { --bg: linear-gradient(150deg, #7A3A62, #55234A 55%, #361330); --on: var(--gold-light); }
-.ev--haldi   { --bg: linear-gradient(150deg, #F0CD6A, #D9A52A 55%, #B47D10); --on: var(--wine-deep); }
+.ev--haldi   { --bg: linear-gradient(150deg, #F8DDE2, #EBB2BE 55%, #D98FA0); --on: var(--wine-deep); }
 .ev--jaan    { --bg: linear-gradient(150deg, #B5475E, var(--wine-2) 55%, #5E1121); --on: var(--ivory); }
 .ev--hast    { --bg: linear-gradient(150deg, var(--gold-light), var(--gold-mid) 50%, var(--gold)); --on: var(--wine-deep); }
 .ev--bhojan  { --bg: linear-gradient(150deg, #9AA35E, #6F7A36 55%, #4B5422); --on: var(--ivory); }
