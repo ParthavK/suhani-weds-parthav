@@ -59,7 +59,13 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; color-scheme: only light; }
+/* A declared dark-mode block tells Samsung Internet the page handles dark mode itself,
+   so it skips its forced darkening; the invite simply stays in its light theme. */
+@media (prefers-color-scheme: dark) {
+  html { color-scheme: only light; }
+  body { background: var(--ivory); color: var(--ink); }
+}
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
