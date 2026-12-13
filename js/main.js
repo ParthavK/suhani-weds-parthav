@@ -611,7 +611,7 @@ function renderMoments() {
 }
 
 /* ==========================================================================
-   COUNTDOWN · MUSIC · SHARE
+   COUNTDOWN · MUSIC · LINKS
    ========================================================================== */
 function countdown() {
   const target = new Date(CONFIG.mainEvent).getTime();
@@ -687,15 +687,7 @@ function fadeInMusic() {
   }, 100);
 }
 
-function shareSetup() {
-  const url = CONFIG.siteUrl || location.href;
-  $$('[data-share]').forEach(b => b.addEventListener('click', async () => {
-    if (navigator.share) {
-      try { await navigator.share({ title: `${CONFIG.names} · Wedding Invitation`, text: CONFIG.shareText, url }); } catch (_) { /* cancelled */ }
-    } else {
-      window.open(`https://wa.me/?text=${encodeURIComponent(`${CONFIG.shareText}\n${url}`)}`, '_blank', 'noopener');
-    }
-  }));
+function linksSetup() {
   $('#mapBtn').href = VENUE.mapUrl;
   if (CONFIG.rsvpWhatsApp) {
     const num = CONFIG.rsvpWhatsApp.replace(/\D/g, '');
@@ -1017,7 +1009,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting)), { rootMargin: '100px 0px' });
   $$('main > *, .footer').forEach(el => io.observe(el));
   setupMusic();
-  shareSetup();
+  linksSetup();
   // building ~100 ScrollTriggers is heavy on phones; do it after the cover has animated in
   // (or on tap, whichever comes first) so the cover entrance doesn't stutter
   const reveal = () => document.documentElement.classList.remove('preload');

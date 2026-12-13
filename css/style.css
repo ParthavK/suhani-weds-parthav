@@ -326,13 +326,6 @@ button { font: inherit; color: inherit; }
   transition: background .3s, color .3s;
 }
 .dock a.is-active { background: var(--wine); color: var(--ivory); }
-.dock__share {
-  width: 36px; height: 36px; margin-left: 2px;
-  border: 0; border-radius: 50%;
-  background: var(--cream);
-  display: grid; place-items: center; cursor: pointer;
-}
-.dock__share svg { width: 17px; height: 17px; fill: none; stroke: var(--wine); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ==========================================================================
    HERO: one full screen inside a multifoil arch (arch drawn by js/main.js)
