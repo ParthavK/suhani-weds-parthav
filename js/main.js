@@ -11,10 +11,10 @@ const VENUE = {
 };
 
 const CONFIG = {
-  names: 'Suhani & Parthav',
+  names: 'Dr. Suhani & Parthav',
   mainEvent: '2027-01-26T19:30:00+05:30',            // countdown target (Hast Melap)
   siteUrl: 'https://parthavk.github.io/suhani-weds-parthav/',
-  shareText: '🪔 You are warmly invited to the wedding of Suhani & Parthav · 25–26 January 2027, Lotus Party Lawns, Jamjodhpur.',
+  shareText: '🪔 You are warmly invited to the wedding of Dr. Suhani & Parthav · 25–26 January 2027, Lotus Party Lawns, Jamjodhpur.',
 
   // Optional: WhatsApp number with country code, digits only (e.g. '919876543210'). Empty hides RSVP.
   rsvpWhatsApp: '',
@@ -35,7 +35,7 @@ const CONFIG = {
     { id: 'jaan',    day: 'Day Two · Tue 26 Jan', title: 'Jaan Prasthan',    gu: 'જાન પ્રસ્થાન',  start: '2027-01-26T15:30:00+05:30', hours: 2,
       note: "The groom's procession sets out, with music, dancing and the whole family." },
     { id: 'hast',    day: 'Day Two · Tue 26 Jan', title: 'Hast Melap',       gu: 'હસ્ત મેળાપ',    start: '2027-01-26T19:30:00+05:30', hours: 2, featured: true,
-      note: 'The auspicious joining of hands. Suhani and Parthav are united in marriage with Vedic rites.' },
+      note: 'The auspicious joining of hands. Dr. Suhani and Parthav are united in marriage with Vedic rites.' },
     { id: 'bhojan',  day: 'Day Two · Tue 26 Jan', title: 'Bhojan Samarambh', gu: 'ભોજન સમારંભ',  start: '2027-01-26T19:30:00+05:30', hours: 3,
       note: 'Please join us for the wedding feast.' },
   ],
