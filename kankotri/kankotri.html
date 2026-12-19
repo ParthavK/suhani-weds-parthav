@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<title>શુભ લગ્ન · પાર્થવ સંગ સુહાની · કંકોત્રી</title>
+<!--
+  Printable kankotri (A5) for relatives: Jaan Agman, Hast Melap, Bhojan.
+  Rebuild the PDF after editing:  python tools/build_kankotri.py
+-->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Rasa:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  @page { size: A5; margin: 0; }
+  :root {
+    --ivory: #FBF6EF; --card: #FFFCF8;
+    --ink: #2E1418; --ink-soft: #6B4F49;
+    --wine: #74172A; --wine-deep: #3E0A14;
+    --gold: #B8862F; --gold-text: #8C5F18; --gold-mid: #D6A64A;
+    --line: rgba(184, 134, 47, .5);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 148mm; height: 210mm; }
+  body {
+    font-family: 'Rasa', serif; color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    position: relative; width: 148mm; height: 210mm; overflow: hidden;
+    background: var(--wine);
+    background: radial-gradient(120% 80% at 50% 38%, #8E2439 0%, var(--wine) 45%, var(--wine-deep) 100%);
+    padding: 5mm;
+  }
+  .card {
+    position: relative; height: 100%;
+    background: radial-gradient(90% 70% at 50% 40%, var(--card) 0%, var(--ivory) 70%, #F3E8D8 100%);
+    border: 1.2px solid var(--gold-mid);
+    outline: .5px solid var(--gold-mid); outline-offset: -2.2mm;
+    padding: 7.5mm 10mm 6mm;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  /* one floral spray per corner, kept inside the inner gold line (2.2mm in) and clipped to it.
+     Uses kankotri/corner-flowers.png when present (real flowers, top-left corner composition);
+     otherwise the website's drawn spray. */
+  .spray { position: absolute; width: 32mm; height: 32mm; z-index: 2; pointer-events: none; overflow: hidden; }
+  .spray svg, .spray img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 0 0; }
+  .spray.tl { top: 2.5mm; left: 2.5mm; }
+  .spray.tr { top: 2.5mm; right: 2.5mm; transform: scaleX(-1); }
+  .spray.bl { bottom: 2.5mm; left: 2.5mm; transform: scaleY(-1); }
+  .spray.br { bottom: 2.5mm; right: 2.5mm; transform: rotate(180deg); }
+  .watermark {
+    position: absolute; left: 50%; top: 47%; width: 118mm; height: 118mm;
+    transform: translate(-50%, -50%); color: var(--gold); opacity: .07; pointer-events: none;
+  }
+
+  .invoke { font-size: 10.5pt; font-weight: 600; color: var(--wine); letter-spacing: .02em; }
+  .invoke-2 { font-size: 8.4pt; color: var(--gold-text); margin-top: .6mm; }
+  .monogram { width: 12.5mm; margin: 1.8mm 0 .4mm; }
+  .title { font-size: 22pt; font-weight: 700; line-height: 1; color: var(--wine); margin-top: 1mm; }
+  .title-en { font-family: 'Cinzel', serif; font-size: 6.6pt; letter-spacing: .32em; color: var(--gold-text); margin-top: 1.4mm; }
+
+  .rule { display: flex; align-items: center; gap: 2mm; width: 64%; margin: 1.6mm auto 2mm; color: var(--gold); }
+  .rule::before, .rule::after { content: ''; flex: 1; height: .6px; background: var(--line); }
+  .rule svg { width: 4.5mm; height: 4.5mm; }
+
+  .to { font-size: 10pt; color: var(--ink-soft); width: 100%; text-align: left; }
+
+  .body { font-size: 9.6pt; line-height: 1.45; margin-top: 1.6mm; }
+  .body b { color: var(--wine); font-weight: 600; }
+
+  .couple { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2mm; width: 100%; margin-top: 2mm; }
+  .person .rel { font-size: 7.8pt; color: var(--gold-text); }
+  .person .name { font-size: 15.5pt; font-weight: 700; color: var(--wine); line-height: 1.15; }
+  .person .name small { font-size: 9pt; font-weight: 500; }
+  .person .en { font-family: 'Pinyon Script', cursive; font-size: 11pt; color: var(--gold-text); line-height: 1; }
+  .person .parents { font-size: 8pt; line-height: 1.35; color: var(--ink); margin-top: .6mm; }
+  .person .place { font-size: 7.6pt; color: var(--ink-soft); margin-top: .4mm; }
+  .sang { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22pt; color: var(--gold); }
+
+  .events { width: 100%; margin-top: 2.2mm; border: .6px solid var(--line); border-radius: 2mm; background: rgba(255,252,248,.75); padding: 1.6mm 4mm 1.4mm; }
+  .events h3 { font-size: 10.5pt; color: var(--wine); font-weight: 600; }
+  .events h3 span { font-family: 'Cinzel', serif; font-size: 6pt; letter-spacing: .26em; color: var(--gold-text); font-weight: 500; display: block; margin-top: .3mm; }
+  .date { font-size: 9.4pt; margin-top: .4mm; color: var(--ink); }
+  .date b { color: var(--wine); font-weight: 600; }
+  .ev { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .7mm 0; border-top: .5px dashed var(--line); text-align: left; }
+  .ev:first-of-type { margin-top: .8mm; }
+  .ev .n { font-size: 11pt; font-weight: 600; color: var(--wine); }
+  .ev .n em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 9pt; color: var(--gold-text); font-weight: 500; margin-left: 1.5mm; }
+  .ev .t { font-size: 10pt; }
+  .ev .t em { font-family: 'Cormorant Garamond', serif; font-style: normal; font-size: 8.4pt; color: var(--ink-soft); margin-left: 1mm; }
+
+  .venue { margin-top: 1.8mm; }
+  .venue .k { font-size: 8pt; color: var(--gold-text); }
+  .venue .v { font-size: 11.5pt; font-weight: 600; color: var(--wine); line-height: 1.25; }
+  .venue .a { font-size: 9pt; color: var(--ink); }
+
+  .hosts { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; width: 80%; margin-top: auto; padding-top: 1.8mm; border-top: .6px solid var(--line); }
+  .hosts .k { font-size: 7.8pt; color: var(--gold-text); }
+  .hosts .v { font-size: 8.2pt; font-weight: 600; color: var(--wine); line-height: 1.35; }
+  .hosts .p { font-size: 7.6pt; color: var(--ink-soft); }
+  .closing { font-size: 8.2pt; color: var(--ink-soft); margin-top: 1.2mm; font-style: normal; }
+  .closing b { color: var(--wine); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="card">
+    <svg class="watermark" id="mandala" viewBox="-200 -200 400 400"></svg>
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E2A4"/><stop offset=".45" stop-color="#D6A64A"/><stop offset="1" stop-color="#9E6C1C"/></linearGradient>
+    </defs></svg>
+    <div class="spray tl"></div><div class="spray tr"></div><div class="spray bl"></div><div class="spray br"></div>
+
+    <div class="invoke">॥ શ્રી ગણેશાય નમઃ ॥</div>
+    <div class="invoke-2">॥ શ્રી ઉમિયા માતાજી પ્રસન્ન ॥ &nbsp;·&nbsp; ॥ શ્રીનાથજી બાવાની કૃપા ॥</div>
+
+    <img class="monogram" src="../images/brand/monogram.webp" alt="">
+    <div class="title">શુભ લગ્ન</div>
+    <div class="title-en">Shubh Vivah</div>
+
+    <div class="rule"><svg viewBox="-10 -10 20 20"><path d="M0-8C3-4 3 4 0 8C-3 4-3-4 0-8ZM-8 0C-4-3 4-3 8 0C4 3-4 3-8 0Z" fill="currentColor" opacity=".85"/></svg></div>
+
+    <div class="to">સ્નેહી સ્વજનશ્રી,</div>
+
+    <p class="body" id="body"></p>
+
+    <div class="couple" id="couple"></div>
+
+    <div class="events">
+      <h3>માંગલિક પ્રસંગો <span>The Celebrations</span></h3>
+      <div class="date"><b>મંગળવાર, તા. ૨૬ જાન્યુઆરી ૨૦૨૭</b></div>
+      <div class="ev"><div class="n">જાન આગમન<em>Jaan Agman</em></div><div class="t">બપોરે ૩:૩૦ કલાકે</div></div>
+      <div class="ev"><div class="n">હસ્તમેળાપ<em>Hast Melap</em></div><div class="t">સાંજે ૭:૩૦ કલાકે</div></div>
+      <div class="ev"><div class="n">ભોજન સમારંભ<em>Bhojan</em></div><div class="t">સાંજે ૭:૩૦ કલાકથી</div></div>
+    </div>
+
+    <div class="venue">
+      <div class="k">શુભ સ્થળ</div>
+      <div class="v">લોટસ પાર્ટી લોન્સ</div>
+      <div class="a">વસંતપુર પાટિયા પાસે, જામજોધપુર, જિ. જામનગર</div>
+    </div>
+
+    <div class="hosts" id="hosts"></div>
+    <div class="closing">આપની હાજરી અને આશીર્વાદ જ અમારો સાચો આનંદ &nbsp;·&nbsp; <b>॥ શુભં ભવતુ ॥</b></div>
+  </div>
+</div>
+
+<script>
+  // Bride's side card: the Makwana family inviting. The groom's side card lives in the parthav-weds-suhani repo.
+  // Each card invites two people (the addressee and spouse), not the whole family.
+  const GROOM = { rel: 'વર', title: 'ચિ.', name: 'પાર્થવ', en: 'Parthav',
+    parents: 'સુપુત્ર: અ.સૌ. એકતાબેન તથા<br>શ્રી શૈલેષભાઈ કેશવજીભાઈ કણસાગરા', place: 'અમદાવાદ · મૂળ વતન: દેવડા' };
+  const BRIDE = { rel: 'કન્યા', title: 'ચિ. સૌ. કાં.', name: 'સુહાની', en: 'Suhani',
+    parents: 'સુપુત્રી: અ.સૌ. નયનાબેન તથા<br>શ્રી શૈલેષભાઈ મગનભાઈ મકવાણા', place: 'સુરત · મૂળ વતન: સિદસર' };
+  const side = {
+    first: BRIDE, second: GROOM,
+    couple: `અમારી સુપુત્રી <b>ચિ. સૌ. કાં. સુહાની</b>ના શુભ લગ્ન<br>
+             અ.સૌ. એકતાબેન તથા શ્રી શૈલેષભાઈ કેશવજીભાઈ કણસાગરા (અમદાવાદ)ના સુપુત્ર <b>ચિ. પાર્થવ</b> સાથે`,
+    host: ['અ.સૌ. નયનાબેન તથા', 'શ્રી શૈલેષભાઈ મગનભાઈ મકવાણા', 'સુરત'],
+    family: ['મકવાણા પરિવાર', 'મૂળ વતન: સિદસર'],
+  };
+  document.getElementById('body').innerHTML =
+    `પરમ કૃપાળુ <b>શ્રીનાથજી બાવા</b> તથા કુળદેવી <b>શ્રી ઉમિયા માતાજી</b>ની અસીમ કૃપાથી<br>
+     ${side.couple}<br>
+     <b>વિક્રમ સંવત ૨૦૮૩, પોષ વદ ૪ ને મંગળવાર, તા. ૨૬-૦૧-૨૦૨૭</b>ના રોજ નિર્ધાર્યા છે.<br>
+     આ મંગલ પ્રસંગે આપ બંને પધારી નવદંપતીને આશીર્વાદ આપવા અમારું ભાવભર્યું આમંત્રણ છે.`;
+  const person = p => `<div class="person"><div class="rel">${p.rel}</div>
+      <div class="name"><small>${p.title}</small> ${p.name}</div><div class="en">${p.en}</div>
+      <div class="parents">${p.parents}</div><div class="place">${p.place}</div></div>`;
+  document.getElementById('couple').innerHTML = person(side.first) + '<div class="sang">&amp;</div>' + person(side.second);
+  document.getElementById('hosts').innerHTML =
+    `<div><div class="k">નિમંત્રક</div><div class="v">${side.host[0]}<br>${side.host[1]}</div><div class="p">${side.host[2]}</div></div>
+     <div><div class="k">સ્નેહાધીન</div><div class="v">${side.family[0]}</div><div class="p">${side.family[1]}</div></div>`;
+
+  // Ornaments drawn as SVG so the PDF stays crisp at any print size.
+  const f = n => n.toFixed(1);
+  const R = (n, fn) => Array.from({ length: n }, (_, i) => fn(i * 360 / n)).join('');
+  document.getElementById('mandala').innerHTML =
+    `<g fill="none" stroke="currentColor" stroke-width="1.2">
+      <circle r="197"/><circle r="189" stroke-dasharray="2 5"/>
+      ${R(36, a => `<path transform="rotate(${f(a)})" d="M0-150Q10-170 0-186Q-10-170 0-150Z"/>`)}
+      <circle r="148"/><circle r="142"/>
+      ${R(24, a => `<path transform="rotate(${f(a)})" d="M0-84C22-98 20-124 0-138C-20-124-22-98 0-84Z"/>`)}
+      <circle r="82"/><circle r="76" stroke-dasharray="1 4"/>
+      ${R(16, a => `<path transform="rotate(${f(a)})" d="M0-32C14-44 12-62 0-72C-12-62-14-44 0-32Z"/>`)}
+      <circle r="30"/>
+    </g>`;
+  // Botanicals copied from js/main.js (bloom, eucalyptus, goldFrond, bud, cornerSpray) so the
+  // corners match the website. Keep in step if those change there.
+  const f1 = f;
+  const qpt = (a, c, b, t) => [(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1]];
+  const deg = (dx, dy) => Math.atan2(dy, dx) * 180 / Math.PI;
+
+  // soft, layered bloom: translucent petals read like watercolour
+  function bloom(x, y, r, tone = 0) {
+    const P = [['#F8DCD6', '#F0B9B4', '#E08E92', '#C9646F'], ['#FBEAE0', '#F4CFC0', '#E8A994', '#D08670']][tone];
+    const petal = (n, rr, w, fill, op, off) => {
+      const d = `M0 0C${f1(w)} ${f1(-rr * .15)} ${f1(w * 1.05)} ${f1(-rr * .95)} 0 ${f1(-rr)}C${f1(-w * 1.05)} ${f1(-rr * .95)} ${f1(-w)} ${f1(-rr * .15)} 0 0Z`;
+      let s = '';
+      for (let i = 0; i < n; i++) s += `<path transform="rotate(${f1(off + i * 360 / n)})" d="${d}"/>`;
+      return `<g fill="${fill}" opacity="${op}">${s}</g>`;
+    };
+    return `<g transform="translate(${f1(x)} ${f1(y)})"><g class="bloom">` +
+      petal(7, r, r * .55, P[0], .95, 8) + petal(7, r * .8, r * .46, P[1], .85, 34) +
+      petal(6, r * .56, r * .34, P[2], .8, 12) + petal(5, r * .34, r * .22, P[3], .75, 40) +
+      `<circle r="${f1(r * .12)}" fill="#E9C98B"/>` +
+      [0, 72, 144, 216, 288].map(a => `<circle cx="${f1(Math.cos(a * Math.PI / 180) * r * .2)}" cy="${f1(Math.sin(a * Math.PI / 180) * r * .2)}" r="${f1(r * .035)}" fill="#B98A3E"/>`).join('') +
+      `</g></g>`;
+  }
+
+  // eucalyptus-style sprig: thin stem, round sage leaves in pairs
+  function eucalyptus(x0, y0, x1, y1, bend, n, r) {
+    const a = [x0, y0], b = [x1, y1];
+    const c = [(x0 + x1) / 2 + bend * (y1 - y0) * .3, (y0 + y1) / 2 - bend * (x1 - x0) * .3];
+    let s = `<path d="M${f1(x0)} ${f1(y0)}Q${f1(c[0])} ${f1(c[1])} ${f1(x1)} ${f1(y1)}" fill="none" stroke="#8E9E7E" stroke-width="${f1(Math.max(.8, r * .1))}" stroke-linecap="round"/>`;
+    for (let i = 1; i <= n; i++) {
+      const t = i / (n + .4), p = qpt(a, c, b, t), q = qpt(a, c, b, t + .01);
+      const ang = deg(q[0] - p[0], q[1] - p[1]), rr = r * (1 - t * .45);
+      [1, -1].forEach(side => {
+        const ox = Math.cos((ang + side * 90) * Math.PI / 180) * rr * .9, oy = Math.sin((ang + side * 90) * Math.PI / 180) * rr * .9;
+        s += `<ellipse cx="${f1(p[0] + ox)}" cy="${f1(p[1] + oy)}" rx="${f1(rr)}" ry="${f1(rr * .78)}" transform="rotate(${f1(ang)} ${f1(p[0] + ox)} ${f1(p[1] + oy)})" fill="${i % 2 ? '#B7C4A6' : '#A3B492'}" opacity=".9"/>`;
+      });
+    }
+    return s;
+  }
+
+  // fine gold line leaf / fern stroke
+  function goldFrond(x0, y0, x1, y1, bend, n, len) {
+    const a = [x0, y0], b = [x1, y1];
+    const c = [(x0 + x1) / 2 + bend * (y1 - y0) * .3, (y0 + y1) / 2 - bend * (x1 - x0) * .3];
+    let s = `<path d="M${f1(x0)} ${f1(y0)}Q${f1(c[0])} ${f1(c[1])} ${f1(x1)} ${f1(y1)}"/>`;
+    for (let i = 1; i <= n; i++) {
+      const t = i / (n + .5), p = qpt(a, c, b, t), q = qpt(a, c, b, t + .01);
+      const ang = deg(q[0] - p[0], q[1] - p[1]), L = len * (1 - t * .5);
+      [1, -1].forEach(side => {
+        const r = (ang + side * 34) * Math.PI / 180;
+        const ex = p[0] + Math.cos(r) * L, ey = p[1] + Math.sin(r) * L;
+        const m = (ang + side * 34 + side * 22) * Math.PI / 180;
+        s += `<path d="M${f1(p[0])} ${f1(p[1])}Q${f1(p[0] + Math.cos(m) * L * .6)} ${f1(p[1] + Math.sin(m) * L * .6)} ${f1(ex)} ${f1(ey)}"/>`;
+      });
+    }
+    return `<g fill="none" stroke="url(#g-gold)" stroke-width=".9" stroke-linecap="round" opacity=".85">${s}</g>`;
+  }
+
+  function bud(x, y, r, ang) {
+    return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})">` +
+      `<path d="M0 0C${f1(r * .7)} ${f1(-r * .3)} ${f1(r * .6)} ${f1(-r * 1.2)} 0 ${f1(-r * 1.6)}C${f1(-r * .6)} ${f1(-r * 1.2)} ${f1(-r * .7)} ${f1(-r * .3)} 0 0Z" fill="#EBA9AA" opacity=".9"/>` +
+      `<path d="M0 0C${f1(r * .5)} ${f1(-r * .1)} ${f1(r * .5)} ${f1(-r * .6)} ${f1(r * .2)} ${f1(-r * .9)}M0 0C${f1(-r * .5)} ${f1(-r * .1)} ${f1(-r * .5)} ${f1(-r * .6)} ${f1(-r * .2)} ${f1(-r * .9)}" fill="none" stroke="#97A886" stroke-width="1.2"/></g>`;
+  }
+
+  function cornerSpray() {
+    return goldFrond(10, 4, 150, 30, -.25, 7, 16) +
+      eucalyptus(0, 30, 120, 110, .35, 6, 8) +
+      eucalyptus(30, 0, 20, 150, -.4, 5, 7) +
+      goldFrond(4, 40, 40, 190, .3, 6, 14) +
+      bloom(58, 58, 44) + bloom(112, 34, 24, 1) + bloom(26, 120, 22, 1) +
+      bud(150, 64, 8, 120) + bud(84, 112, 7, 160);
+  }
+  const sprays = document.querySelectorAll('.spray');
+  sprays.forEach(el => el.innerHTML = `<svg viewBox="0 0 200 200">${cornerSpray()}</svg>`);
+  const real = new Image();
+  real.onload = () => sprays.forEach(el => el.innerHTML = `<img src="${real.src}" alt="">`);
+  real.src = 'corner-flowers.png';
+</script>
+</body>
+</html>
