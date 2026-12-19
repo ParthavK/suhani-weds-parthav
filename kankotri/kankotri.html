@@ -95,10 +95,7 @@
   .venue .a { font-size: 9pt; color: var(--ink); }
   /* tappable in the PDF: Chrome keeps <a href> as a link when printing */
   .venue a { color: inherit; text-decoration: none; }
-  .venue .map { display: inline-block; margin-top: .8mm; font-size: 7.6pt; color: var(--gold-text);
-    border-bottom: .5px solid var(--gold-mid); padding-bottom: .2mm; }
-  .venue .map em { font-family: 'Cormorant Garamond', serif; font-size: 8.6pt; }
-  .venue .map .pin { width: 1.15em; height: 1.15em; vertical-align: -.2em; margin-right: .3em; color: var(--wine); }
+  .venue .pin { width: .85em; height: .85em; vertical-align: -.05em; margin-right: .25em; color: var(--gold); }
 
   .hosts { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; width: 80%; margin-top: auto; padding-top: 1.8mm; border-top: .6px solid var(--line); }
   .hosts .k { font-size: 7.8pt; color: var(--gold-text); }
@@ -142,9 +139,8 @@
 
     <div class="venue">
       <div class="k">શુભ સ્થળ</div>
-      <div class="v"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Party+Lawns+Jamjodhpur">લોટસ પાર્ટી લોન્સ</a></div>
+      <div class="v"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Party+Lawns+Jamjodhpur"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>લોટસ પાર્ટી લોન્સ</a></div>
       <div class="a">વસંતપુર પાટિયા પાસે, જામજોધપુર, જિ. જામનગર</div>
-      <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Party+Lawns+Jamjodhpur"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>નકશો જુઓ &nbsp;·&nbsp; <em>View on Google Maps</em></a>
     </div>
 
     <div class="hosts" id="hosts"></div>
