@@ -2,7 +2,7 @@
 <html lang="gu">
 <head>
 <meta charset="utf-8">
-<title>શુભ લગ્ન · પાર્થવ સંગ સુહાની · કંકોત્રી</title>
+<title>શુભ લગ્ન · ડૉ. સુહાની સંગ પાર્થવ · કંકોત્રી</title>
 <!--
   Printable kankotri (A5) for relatives: Jaan Agman, Hast Melap, Bhojan.
   Rebuild the PDF after editing:  python tools/build_kankotri.py
@@ -71,6 +71,8 @@
   .person .name { font-size: 15.5pt; font-weight: 700; color: var(--wine); line-height: 1.15; }
   .person .name small { font-size: 9pt; font-weight: 500; }
   .person .en { font-family: 'Pinyon Script', cursive; font-size: 11pt; color: var(--gold-text); line-height: 1; }
+  /* "Dr." smaller, as on the website, so it reads as part of the name */
+  .person .en .dr { font-size: .7em; margin-right: .16em; }
   .person .parents { font-size: 8pt; line-height: 1.35; color: var(--ink); margin-top: .6mm; }
   .person .place { font-size: 7.6pt; color: var(--ink-soft); margin-top: .4mm; }
   .sang { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22pt; color: var(--gold); }
@@ -148,11 +150,11 @@
   // Each card invites two people (the addressee and spouse), not the whole family.
   const GROOM = { rel: 'વર', title: 'ચિ.', name: 'પાર્થવ', en: 'Parthav',
     parents: 'સુપુત્ર: અ.સૌ. એકતાબેન તથા<br>શ્રી શૈલેષભાઈ કેશવજીભાઈ કણસાગરા', place: 'અમદાવાદ · મૂળ વતન: દેવડા' };
-  const BRIDE = { rel: 'કન્યા', title: 'ચિ. સૌ. કાં.', name: 'સુહાની', en: 'Suhani',
+  const BRIDE = { rel: 'કન્યા', title: 'ચિ. સૌ. કાં.', name: 'ડૉ. સુહાની', en: '<small class="dr">Dr.</small>Suhani',
     parents: 'સુપુત્રી: અ.સૌ. નયનાબેન તથા<br>શ્રી શૈલેષભાઈ મગનભાઈ મકવાણા', place: 'સુરત · મૂળ વતન: સિદસર' };
   const side = {
     first: BRIDE, second: GROOM,
-    couple: `અમારી સુપુત્રી <b>ચિ. સૌ. કાં. સુહાની</b>ના શુભ લગ્ન<br>
+    couple: `અમારી સુપુત્રી <b>ચિ. સૌ. કાં. ડૉ. સુહાની</b>ના શુભ લગ્ન<br>
              અ.સૌ. એકતાબેન તથા શ્રી શૈલેષભાઈ કેશવજીભાઈ કણસાગરા (અમદાવાદ)ના સુપુત્ર <b>ચિ. પાર્થવ</b> સાથે`,
     host: ['અ.સૌ. નયનાબેન તથા', 'શ્રી શૈલેષભાઈ મગનભાઈ મકવાણા', 'સુરત'],
     family: ['મકવાણા પરિવાર', 'મૂળ વતન: સિદસર'],
